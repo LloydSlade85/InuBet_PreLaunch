@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>inu.bet: Bad dogs only</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A crypto casino run by shibas who should not be running a casino. Opening March 2027. Join the list and get your mugshot.">
+<meta name="theme-color" content="#0c0d0a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://inu.bet/">
+<meta property="og:title" content="inu.bet: Bad dogs only">
+<meta property="og:description" content="A crypto casino run by shibas who should not be running a casino. Opening March 2027. 18+">
+<meta property="og:image" content="https://inu.bet/assets/art/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/art/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a href="#top" aria-label="inu.bet, back to top"><img src="assets/art/logo.svg" alt="" width="262" height="110"></a>
+  <nav aria-label="On this page"><a href="#s-rewards">Rewards</a><a href="#s-dogs">The dogs</a><a href="#s-games">Games</a><a href="#inside">A look inside</a></nav>
+  <a class="btn small" href="#join">Join the list</a>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <video id="film" autoplay muted loop playsinline preload="metadata" poster="assets/video/poster.jpg" aria-label="Trailer: four shibas in balaclavas break into a vault, then find out it is their own casino">
+      <source src="assets/video/trailer-phone.mp4" type="video/mp4" media="(max-width:760px)">
+      <source src="assets/video/trailer.mp4" type="video/mp4">
+    </video>
+    <div class="hero-text">
+      <div><h1>Bad dogs only.</h1>
+      <p>A crypto casino run by shibas who should not be running a casino.</p></div>
+      <div class="hero-go">
+        <a class="btn" href="#join">Get your mugshot</a>
+        <button class="btn ghost" id="watch" type="button" aria-haspopup="dialog">Watch the film</button>
+        <span class="mono">Opening March 2027</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="wrap join-grid">
+      <div id="panel">
+        <form id="form" novalidate>
+          <h2>Every bad dog gets a mugshot.</h2>
+          <p class="lead">One of our dogs vouches for you. It will not help.</p>
+          <ol class="steps"><li>Join and get your number.</li><li>Share your card. Each friend who joins moves you up.</li><li>The top of the list gets in first.</li></ol>
+
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email">
+          <p class="err" id="e-email" hidden></p>
+
+          <div class="two"><div>
+          <label for="f-country">Country you live in</label>
+          <select id="f-country" name="country" autocomplete="country" required aria-describedby="e-country"><option value="">Choose a country</option></select>
+          <p class="err" id="e-country" hidden></p>
+          </div><div>
+          <label for="f-name">Name on the card <span>(optional)</span></label>
+          <input id="f-name" name="name" maxlength="14" autocomplete="nickname" spellcheck="false">
+          </div></div>
+
+          <label class="tick" for="f-adult"><input id="f-adult" name="adult" type="checkbox" required aria-describedby="e-adult"><b>I am 18 or older, and old enough to gamble where I live.</b></label>
+          <p class="err" id="e-adult" hidden></p>
+
+          <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn dark" id="send" type="submit">Join the list</button>
+          <p class="err" id="e-form" role="alert" hidden></p>
+          <p class="fine">We email you about the launch and nothing else. Unsubscribe any time. <a href="privacy.html">Privacy</a></p>
+          <p class="fine" id="preview-note" hidden>Preview: nothing is sent or saved yet, and the number is a sample.</p>
+        </form>
+
+        <div id="done" hidden tabindex="-1">
+          <h2 id="d-title"></h2>
+          <p class="lead" id="d-line"></p>
+          <p id="d-mail" hidden></p>
+          <h3>Bring worse dogs, get in sooner</h3>
+          <p>Friends who join with your link move you up the list. Higher on the list means in earlier.</p>
+          <div class="copy"><input id="d-link" readonly aria-label="Your invite link"><button class="btn dark" id="copy" type="button">Copy link</button></div>
+          <div class="acts">
+            <a class="btn dark" id="s-x" target="_blank" rel="noopener">Share on X</a>
+            <a class="btn dark" id="s-tg" target="_blank" rel="noopener">Share on Telegram</a>
+            <button class="btn line" id="save" type="button">Save the card</button>
+          </div>
+          <p class="fine">On a phone, press and hold the card to save it.</p>
+          <p class="tele"><a class="btn dark" id="channel" target="_blank" rel="noopener">Join our Telegram</a> <span id="channel-note">News first, and one drop code a week once we open.</span></p>
+          <button class="link" id="again" type="button">Join with another email</button>
+        </div>
+      </div>
+
+      <figure class="card"><canvas id="card" width="1080" height="1350" role="img" aria-label="Your mugshot card. Join the list to see which dog vouches for you."></canvas><img id="card-img" alt="" hidden></figure>
+    </div>
+  </section>
+
+  <section class="cash" id="s-rewards">
+    <div class="wrap"><h2>Cash back, win or lose.</h2>
+    <p class="lead">No welcome bonus to grind through. Four rewards, paid in real cash with no wagering.</p></div>
+    <ul class="panels" id="rewards"></ul>
+    <p class="wrap fine">Games with an RTP of 98% or more earn no rewards. Bad week cashback and drops have weekly and monthly limits. Full reward terms are published before we open.</p>
+  </section>
+
+  <section class="lineup" id="s-dogs">
+    <div class="wrap"><h2>Seven dogs, no supervision.</h2>
+    <p class="lead">Each one runs part of the casino. Pick one out.</p></div>
+    <div class="wall"><div class="row" id="dogs" role="group" aria-label="The seven dogs"></div></div>
+    <div class="wrap who" aria-live="polite"><h3 id="w-name"></h3><div><p id="w-line"></p><p id="w-quote"></p></div></div>
+  </section>
+
+  <section class="games" id="s-games">
+    <div class="wrap"><h2>Four games of our own.</h2>
+    <p class="lead">Inu Originals, next to slots, live tables and sports.</p></div>
+    <ul id="games"></ul>
+  </section>
+
+  <section class="show" id="inside">
+    <div class="wrap"><h2>A look inside.</h2>
+    <p class="lead">Screens from the casino we are building.</p></div>
+    <ul class="screens">
+      <li><img src="assets/show/desktop.webp" width="1440" height="948" loading="lazy" alt="The Inu Originals page on a computer: Crash as the big feature, with Mines, Towers and Dice below it, and rewards ready to claim on the right"><h3>On a computer</h3><p>Our four games, with your rewards beside them.</p></li>
+      <li><img src="assets/show/crash.webp" width="402" height="874" loading="lazy" alt="The Crash game on a phone: Paper Paws on a flying carpet at 2.47x"><h3>On a phone</h3><p>Paper Paws is not enjoying it.</p></li>
+      <li><img src="assets/show/drop.webp" width="402" height="874" loading="lazy" alt="A cash drop: Inu digs up 100 USDT, with the headline It wasn't a bone"><h3>Drops</h3><p>Sometimes it is not a bone.</p></li>
+    </ul>
+    <p class="wrap fine">Design preview. Balances, bets and amounts are samples.</p>
+    <div class="wrap memes-head"><h2>Post these.</h2><p class="lead">Six dogs, six bad ideas. Save one and send it to somebody who deserves it.</p></div>
+    <ul class="memes">
+      <li><a href="assets/show/meme1.jpg" download="inu-meme-1.jpg"><img src="assets/show/meme1.webp" width="480" height="480" loading="lazy" alt="Sold at 1.01x. It hit 400x. Paper Paws biting his claws. Download"></a></li>
+      <li><a href="assets/show/meme2.jpg" download="inu-meme-2.jpg"><img src="assets/show/meme2.webp" width="480" height="480" loading="lazy" alt="Wen lambo. Now. Max Bet lying in a gold shopping trolley. Download"></a></li>
+      <li><a href="assets/show/meme3.jpg" download="inu-meme-3.jpg"><img src="assets/show/meme3.webp" width="480" height="480" loading="lazy" alt="Not your keys. He lost them. Buried with a metal detector at a rubbish heap. Download"></a></li>
+      <li><a href="assets/show/meme4.jpg" download="inu-meme-4.jpg"><img src="assets/show/meme4.webp" width="480" height="480" loading="lazy" alt="Whale alert. 3 USDT moved. Moby in a paddling pool. Download"></a></li>
+      <li><a href="assets/show/meme5.jpg" download="inu-meme-5.jpg"><img src="assets/show/meme5.webp" width="480" height="480" loading="lazy" alt="The roadmap. Step 1: run. Uncle Rug running off with a bag of coins. Download"></a></li>
+      <li><a href="assets/show/meme6.jpg" download="inu-meme-6.jpg"><img src="assets/show/meme6.webp" width="480" height="480" loading="lazy" alt="Trust me bro. His source is a ball. Insider pointing at a board of clues. Download"></a></li>
+    </ul>
+  </section>
+
+  <section class="end">
+    <div class="wrap end-grid">
+      <div><h2>Bad dogs. Open in March.</h2><p class="lead">The list goes in first.</p><a class="btn dark" href="#join">Join the list</a></div>
+      <img src="assets/art/pack.webp" alt="Max Bet, Paper Paws, Moby and Uncle Rug" width="1200" height="712" loading="lazy">
+    </div>
+  </section>
+  <section class="inv-band" id="investors">
+    <div class="wrap"><div><h2>Investors.</h2><p class="lead">The plan is behind a password. Ask us for it at <a href="mailto:partners@inu.bet">partners@inu.bet</a>.</p></div>
+    <a class="btn" href="investors.html">Open the investor page</a></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/art/logo.svg" alt="inu.bet" width="262" height="110">
+    <div>
+      <p><b>18+ only. Set a limit before you play.</b> Gambling can be addictive. inu.bet will not be open in every country.</p>
+      <p>Licence and company details will be published here before we open.</p>
+    </div>
+    <div>
+      <p>Affiliates and creators: <a href="mailto:partners@inu.bet">partners@inu.bet</a></p>
+      <p><a href="investors.html">Investors</a></p>
+      <p><a href="privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="reward" id="reward" aria-labelledby="r-name">
+  <div class="r-in">
+    <div class="r-top"><img id="r-img" src="assets/art/bowl.webp" alt=""><h2 id="r-name">Rakeback</h2></div>
+    <dl id="r-how"></dl>
+    <div class="r-go"><a class="btn dark" href="#join" data-close>Join the list</a><button class="btn line" type="button" data-close>Close</button></div>
+    <p class="fine" id="r-fine"></p>
+  </div>
+</dialog>
+
+<dialog class="cinema" id="cinema" aria-label="The film">
+  <video id="full" controls playsinline preload="none" poster="assets/video/film-poster.jpg" aria-label="The film, 43 seconds with sound. Four shibas break into a vault and run off with the cash through their own games. Cornered, Brenda tells them: You own this place. Inu whispers: Run."></video>
+  <div class="c-go"><a class="btn" href="#join" data-close>Get your mugshot</a><button class="btn ghost" type="button" data-close>Close</button></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
