@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crash · Inu Originals</title>
+<meta name="claude:search" content="Playable crash game for inu.bet, play money only. A nervous cartoon shiba rides a flying carpet from night rooftops into space while a multiplier climbs; the player cashes out before the rug is pulled. Has auto cash out, auto play, last rounds, sound switches and a panel that checks each round is provably fair.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d0a">
+<link rel="icon" href="assets/art/favicon.svg">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="title" id="title"><img class="lg" src="assets/art/logo.svg" alt="inu.bet"><img class="dog" src="assets/art/title.webp" alt="Paper Paws on his flying carpet"><b>Crash</b><p>Paper Paws rides the rug. Get out before it is pulled.</p><button class="go" type="button" id="start" disabled>Waking up the dogs</button><small>Play money only</small></div>
+<header class="top">
+  <a href="../" aria-label="Back to inu.bet"><img src="assets/art/logo.svg" alt="inu.bet" width="86" height="36"></a>
+  <div class="money" id="money"><b id="balance">1,000.00</b> <span>USDT</span><i>Play money</i></div>
+  <button class="icon" id="mute" type="button" aria-pressed="false" aria-label="Mute all sound"></button>
+  <button class="icon" id="full" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="icon" id="open-menu" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+</header>
+
+<main>
+  <h1>Crash</h1>
+  <div class="game">
+    <section class="stage" aria-label="The round">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="last" id="last" aria-label="Last rounds"></div>
+      <div class="head" id="head"><b id="big"></b><p id="sub"></p></div>
+      <p class="live" id="live" hidden></p>
+      <p class="sr" id="say" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-label="Your bet">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-manual" aria-selected="true" type="button">Manual</button>
+        <button role="tab" id="tab-auto" aria-selected="false" type="button">Auto</button>
+      </div>
+      <fieldset id="fields">
+        <div class="f wide"><label for="bet">Bet, USDT</label><span class="note" id="note" role="status"></span>
+          <div class="box"><input id="bet" inputmode="decimal" autocomplete="off" value="2.00"><button type="button" id="half" aria-label="Half the bet">½</button><button type="button" id="double" aria-label="Double the bet">2×</button><button type="button" id="max">Max</button></div></div>
+        <div class="f wide" id="f-target"><label for="target" id="l-target">Cash out by itself at (optional)</label>
+          <div class="box"><input id="target" inputmode="decimal" autocomplete="off" placeholder="Off"><button type="button" id="clear" aria-label="Turn auto cash out off" hidden>Off</button></div></div>
+        <div class="f auto"><label for="count">Bets</label><div class="box"><input id="count" inputmode="numeric" autocomplete="off" value="10"></div></div>
+        <div class="f auto"><label for="stop">Stop if I lose</label><div class="box"><input id="stop" inputmode="decimal" autocomplete="off" value="20.00"></div></div>
+      </fieldset>
+      <div class="act"><button id="go" type="button" class="go"></button><button id="halt" type="button" class="halt" hidden>Stop auto play</button></div>
+      <p class="fine">99% RTP. Bets here do not earn rewards or count for tiers.</p>
+      <div class="round"><h2>This round</h2><span id="seats"></span></div>
+      <ul id="players"></ul>
+    </section>
+  </div>
+  <nav class="more" aria-label="More">
+    <button type="button" data-open="how">How it works</button><button type="button" data-open="check">Check a round</button><button type="button" data-open="mine">My bets</button>
+  </nav>
+</main>
+
+<dialog id="menu"><header><h2>Crash</h2><button class="icon x" aria-label="Close"></button></header>
+  <label class="row">Music<input type="checkbox" role="switch" id="s-music"></label>
+  <label class="row">Sound effects<input type="checkbox" role="switch" id="s-effects"></label>
+  <label class="row"><span>Fast play<small>Shorter wait between rounds</small></span><input type="checkbox" role="switch" id="s-fast"></label>
+  <button class="row" type="button" data-open="how">How it works</button><button class="row" type="button" data-open="check">Check a round</button><button class="row" type="button" data-open="mine">My bets</button>
+  <button class="row" type="button" id="refill"><span>Start again with 1,000 USDT<small>Play money</small></span></button>
+</dialog>
+
+<dialog id="how"><header><h2>How it works</h2><button class="icon x" aria-label="Close"></button></header>
+  <ol><li>Place a bet before the round starts.</li><li>The number climbs from 1.00x. Cash out any time and you get your bet times that number.</li><li>The round can end at any moment, also at 1.00x. If you are still in, the bet is lost.</li><li>Set a number to cash out by itself, so a slow connection does not matter.</li><li>The chance to reach a number is 99 divided by it. 2.00x is 49.5%, 10.00x is 9.9%.</li></ol>
+  <dl><dt>RTP</dt><dd>99%</dd><dt>Rewards and tiers</dt><dd>Not included</dd><dt>Smallest and biggest bet</dt><dd>0.10 to 1,000 USDT</dd><dt>Biggest win</dt><dd>50,000 USDT</dd><dt>At the biggest win</dt><dd>Cashes out by itself</dd><dt>Payouts</dt><dd>Rounded down to the cent</dd></dl>
+</dialog>
+
+<dialog id="check"><header><h2>Check a round</h2><button class="icon x" aria-label="Close"></button></header>
+  <p>The end of every round is fixed before anyone bets. We show a locked fingerprint first and the seed that opens it after.</p>
+  <dl class="codes"><dt>This round, locked</dt><dd id="c-lock"></dd></dl>
+  <label for="c-round">Round</label><select id="c-round"></select>
+  <label for="c-before">Lock shown before the bets</label><input id="c-before" class="code" spellcheck="false" autocomplete="off">
+  <label for="c-seed">Seed, opened after the round</label><input id="c-seed" class="code" spellcheck="false" autocomplete="off">
+  <label for="c-salt">Public text, the same for every round</label><input id="c-salt" class="code" spellcheck="false" autocomplete="off">
+  <div id="c-out" role="status"></div>
+  <p class="fine">You can paste your own values, or do the same sum in any SHA-256 tool. In this play money preview your own browser runs the rounds. In the casino our server does.</p>
+</dialog>
+
+<dialog id="mine"><header><h2>My bets</h2><button class="icon x" aria-label="Close"></button></header><dl id="totals"></dl><ul id="mybets"></ul></dialog>
+
+<dialog id="short"><header><h2>Not enough balance</h2><button class="icon x" aria-label="Close"></button></header>
+  <p>You have less than this bet in play money. Bet less, or start again with 1,000.</p>
+  <button class="go" type="button" id="short-less">Change the bet</button><button class="halt" type="button" id="short-refill">Start again with 1,000 USDT</button></dialog>
+
+<script type="module" src="crash/page.js"></script>
+</body>
+</html>
