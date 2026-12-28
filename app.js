@@ -34,7 +34,7 @@ const GAMES = [
 ];
 
 $("rewards").innerHTML = REWARDS.map((r,i) => `<li style="--c:${r.c}"><h3>${r.name}</h3><p>${r.text}</p><button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${r.name}: how it works">How it works</button><img src="assets/art/${r.img}.webp" alt="" loading="lazy"></li>`).join("");
-$("games").innerHTML = GAMES.map((g,i) => `<li style="--c:${g.c}"><h3>${g.name}</h3><p>${g.text}</p><button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${g.name}: how it works">How it works</button>${i ? "" : `<b id="climb" aria-hidden="true">2.47x</b><svg viewBox="0 0 440 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 168C242 168 374 94 440 0"/></svg>`}<img src="assets/art/${g.img}.webp" alt="" loading="lazy"></li>`).join("");
+$("games").innerHTML = GAMES.map((g,i) => `<li style="--c:${g.c}"><h3>${g.name}</h3><p>${g.text}</p><div class="game-go">${i ? "" : `<a class="play" href="crash/">Play Crash</a>`}<button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${g.name}: how it works">How it works</button></div>${i ? "" : `<b id="climb" aria-hidden="true">2.47x</b><svg viewBox="0 0 440 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 168C242 168 374 94 440 0"/></svg>`}<img src="assets/art/${g.img}.webp" alt="" loading="lazy"></li>`).join("");
 $("dogs").innerHTML = DOGS.map((d,i) => `<button class="dog" type="button" data-i="${i}" style="--c:${d.c};--h:${d.h}" aria-pressed="false"><b>${d.name}</b><img src="assets/art/${d.id}.webp" alt="" loading="lazy"></button>`).join("");
 
 /* a reward or a game opens in a dialog */
