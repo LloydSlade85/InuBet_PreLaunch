@@ -71,10 +71,42 @@ $("dogs").addEventListener("click", e => { const b = e.target.closest(".dog"); i
 pick(0);
 
 /* ---------- trailer behind the headline, and the full film ---------- */
-const film = $("film"), cinema = $("cinema"), full = $("full");
+const film = $("film"), cinema = $("cinema"), full = $("full"), sound = $("sound");
 const small = matchMedia("(max-width:760px)").matches, still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 if (small) film.poster = "assets/video/poster-phone.jpg";
 if (still) { film.removeAttribute("autoplay"); film.pause(); }
+function syncSound(){
+  const on = !film.muted;
+  sound.setAttribute("aria-pressed", on);
+  sound.setAttribute("aria-label", on ? "Mute" : "Sound on");
+  sound.querySelector(".sound-label").textContent = on ? "Mute" : "Sound on";
+}
+function playFilm(){ if (!still) film.play().catch(() => {}); }
+function unmuteFilm(){
+  if (still) { film.muted = false; syncSound(); return; }
+  film.muted = false;
+  const play = film.play();
+  if (play && play.catch) play.catch(() => { film.muted = true; film.play().catch(() => {}); syncSound(); });
+  syncSound();
+}
+syncSound();
+let heardGesture = false;
+sound.addEventListener("click", e => {
+  e.stopPropagation();
+  heardGesture = true;
+  if (film.muted) unmuteFilm();
+  else { film.muted = true; syncSound(); }
+});
+function onFirstGesture(e){
+  if (heardGesture) return;
+  if (e.target.closest("#sound, #watch, #cinema")) return;
+  heardGesture = true;
+  document.removeEventListener("click", onFirstGesture);
+  document.removeEventListener("touchend", onFirstGesture);
+  unmuteFilm();
+}
+document.addEventListener("click", onFirstGesture);
+document.addEventListener("touchend", onFirstGesture);
 // Some hosts serve video in a way Safari refuses. If nothing has loaded, fetch the whole file and play that.
 async function rescue(v, url){
   if (v.dataset.rescued) return; v.dataset.rescued = 1;
@@ -90,7 +122,7 @@ $("watch").addEventListener("click", () => {
   full.play().catch(() => {});
 });
 cinema.addEventListener("click", e => { if (e.target === cinema || e.target.closest("[data-close]")) cinema.close(); });
-cinema.addEventListener("close", () => { full.pause(); if (!still) film.play().catch(() => {}); });
+cinema.addEventListener("close", () => { full.pause(); playFilm(); });
 
 /* ---------- mugshot card (1080 x 1350) ---------- */
 const cv = $("card"), g = cv.getContext("2d"), INK = "#0c0d0a";
