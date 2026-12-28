@@ -14,13 +14,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/art/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
 <header class="top">
   <a href="#top" aria-label="inu.bet, back to top"><img src="assets/art/logo.svg" alt="" width="262" height="110"></a>
-  <nav aria-label="On this page"><a href="#s-rewards">Rewards</a><a href="#s-dogs">The dogs</a><a href="#s-games">Games</a><a href="#play-crash">Play Crash</a><a href="#inside">A look inside</a></nav>
+  <nav aria-label="On this page"><a href="#s-rewards">Rewards</a><a href="#s-dogs">The dogs</a><a href="#s-games">Games</a><a href="#play-crash">Play</a><a href="#inside">A look inside</a></nav>
   <a class="btn small" href="#join">Join the list</a>
 </header>
 
@@ -119,8 +119,15 @@
     <p class="lead">Inu Originals, next to slots, live tables and sports.</p></div>
     <ul id="games"></ul>
     <div class="play-crash" id="play-crash">
-      <div class="play-bar"><span>Play Crash · Play money</span><a href="crash/">Open full screen</a></div>
-      <iframe src="crash/" title="Play Crash — Inu Originals" allow="fullscreen; autoplay" loading="lazy"></iframe>
+      <div class="play-bar">
+        <div class="play-tabs" role="tablist" aria-label="Play a game">
+          <button type="button" role="tab" id="tab-crash" aria-selected="true" data-game="crash">Crash</button>
+          <button type="button" role="tab" id="tab-mines" aria-selected="false" data-game="mines">Mines</button>
+        </div>
+        <span>Play money</span>
+        <a id="play-full" href="crash/">Open full screen</a>
+      </div>
+      <iframe id="play-frame" src="crash/" title="Play Crash — Inu Originals" allow="fullscreen; autoplay"></iframe>
     </div>
   </section>
 
@@ -186,6 +193,6 @@
 </dialog>
 
 <script src="config.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
