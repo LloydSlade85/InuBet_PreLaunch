@@ -73,7 +73,6 @@ pick(0);
 /* ---------- trailer behind the headline, and the full film ---------- */
 const film = $("film"), cinema = $("cinema"), full = $("full"), sound = $("sound");
 const small = matchMedia("(max-width:760px)").matches, still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-if (small) film.poster = "assets/video/poster-phone.jpg";
 if (still) { film.removeAttribute("autoplay"); film.pause(); }
 function syncSound(){
   const on = !film.muted;
@@ -97,22 +96,32 @@ sound.addEventListener("click", e => {
   if (film.muted) unmuteFilm();
   else { film.muted = true; syncSound(); }
 });
+let gestureX = 0, gestureY = 0, gestureMoved = false;
+const markGestureStart = (x, y) => { gestureX = x; gestureY = y; gestureMoved = false; };
+const markGestureMove = (x, y) => { if (Math.hypot(x - gestureX, y - gestureY) > 12) gestureMoved = true; };
+document.addEventListener("pointerdown", e => markGestureStart(e.clientX, e.clientY), {passive:true});
+document.addEventListener("pointermove", e => markGestureMove(e.clientX, e.clientY), {passive:true});
+document.addEventListener("touchstart", e => { const t = e.changedTouches[0]; if (t) markGestureStart(t.clientX, t.clientY); }, {passive:true});
+document.addEventListener("touchmove", e => { const t = e.changedTouches[0]; if (t) markGestureMove(t.clientX, t.clientY); }, {passive:true});
 function onFirstGesture(e){
   if (heardGesture) return;
+  if ((e.type === "touchend" || e.type === "pointerup") && gestureMoved) return;
   if (e.target.closest("#sound, #watch, #cinema")) return;
   heardGesture = true;
   document.removeEventListener("click", onFirstGesture);
+  document.removeEventListener("pointerup", onFirstGesture);
   document.removeEventListener("touchend", onFirstGesture);
   unmuteFilm();
 }
 document.addEventListener("click", onFirstGesture);
+document.addEventListener("pointerup", onFirstGesture);
 document.addEventListener("touchend", onFirstGesture);
 // Some hosts serve video in a way Safari refuses. If nothing has loaded, fetch the whole file and play that.
 async function rescue(v, url){
   if (v.dataset.rescued) return; v.dataset.rescued = 1;
   try { const r = await fetch(url); if (!r.ok) return; v.src = URL.createObjectURL(await r.blob()); if (v === film || cinema.open) await v.play(); } catch {}
 }
-const filmFile = `assets/video/film${small ? "-phone" : ""}.mp4`, loopFile = `assets/video/trailer${small ? "-phone" : ""}.mp4`;
+const filmFile = `assets/video/film${small ? "-phone" : ""}.mp4`, loopFile = `assets/video/trailer${small ? "-mobile-16x9" : ""}.mp4`;
 if (!still) setTimeout(() => { if (film.readyState === 0) rescue(film, loopFile); }, 4000);
 full.addEventListener("error", () => rescue(full, filmFile));
 $("watch").addEventListener("click", () => {
