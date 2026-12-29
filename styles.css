@@ -233,6 +233,27 @@ form .fine{margin-top:14px}
   .memes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+/* Barcelona meetings */
+.meet{padding:clamp(56px,7vw,104px) 0;border-top:1px solid var(--line);background:var(--page)}
+.meet-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:clamp(28px,4vw,64px);align-items:center}
+.meet h2{font-size:clamp(44px,5.4vw,76px)}
+.meet .lead{max-width:34ch}
+.meet-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.meet-go .btn{min-height:52px}
+.meet-cards{display:grid;gap:14px}
+.meet-card{padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.meet-kicker{font:700 14px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--lime);letter-spacing:.02em}
+.meet-date{margin-top:10px;font:400 clamp(28px,2.6vw,40px)/1.05 var(--head);text-transform:uppercase}
+.meet-place{margin-top:8px;color:var(--muted);font-weight:600}
+@media(max-width:860px){
+  .meet-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .meet h2{font-size:clamp(40px,11vw,56px)}
+  .meet .lead{max-width:none}
+  .meet-go{flex-direction:column}
+  .meet-go .btn{width:100%;min-height:48px}
+  .meet-card{padding:18px 18px}
+}
+
 /* investors band: one quiet line, this page is for players */
 .inv-band{padding:26px 0;border-bottom:1px solid var(--line)}
 .inv-band .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center}
