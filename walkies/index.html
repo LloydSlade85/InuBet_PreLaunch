@@ -224,6 +224,10 @@ dialog table{width:100%;margin-top:16px;border-collapse:collapse;font:600 15px/1
 @media(max-width:480px){#full{display:none}.top{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 
+
+/* header and back link: 44px tap target and side padding */
+.top>a{min-width:44px;min-height:44px}
+@media(max-width:860px){.top{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
 </style>
 </head>
 <body>
