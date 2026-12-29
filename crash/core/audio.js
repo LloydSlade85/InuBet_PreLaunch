@@ -20,9 +20,6 @@ export class GameAudio {
     this.duck = gain(c, 1, this.musicSwitch);
     this.tone = c.createBiquadFilter(); this.tone.type = "lowpass"; this.tone.frequency.value = 900; this.tone.connect(this.duck);
     this.noise = noiseBuffer(c, 2);
-    this.wind = c.createBufferSource(); this.wind.buffer = this.noise; this.wind.loop = true;
-    this.windTone = c.createBiquadFilter(); this.windTone.type = "bandpass"; this.windTone.frequency.value = 300; this.windTone.Q.value = .7;
-    this.windGain = gain(c, 0, this.fx); this.wind.connect(this.windTone).connect(this.windGain); this.wind.start();
     if (c.state === "suspended") c.resume().catch(() => {});
     const layers = await renderLayers(); if (!this.ctx) return;
     this.layers = layers; this.on = true; this.#play(); this.intensity(this.level, true);
@@ -49,7 +46,6 @@ export class GameAudio {
     [.68, level >= 1 ? .54 : 0, level >= 2 ? (level >= 3 ? .6 : .38) : 0].forEach((v, i) => this.voices[i].g.gain.setTargetAtTime(v, t, k));
     this.tone.frequency.setTargetAtTime([950, 2600, 5200, 9000, 15000][level] ?? 15000, t, k);
   }
-  setWind(x) { if (!this.ctx) return; const t = this.ctx.currentTime; this.windGain.gain.setTargetAtTime(x * .2, t, .15); this.windTone.frequency.setTargetAtTime(260 + 900 * x, t, .2); }
   dip(to = .35, hold = .9) { if (!this.ctx) return; const g = this.duck.gain, t = this.ctx.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(to, t, .03); g.setTargetAtTime(1, t + hold, .4); }
 
   set(key, value) {
