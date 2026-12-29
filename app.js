@@ -44,7 +44,7 @@ const GAMES = [
 ];
 
 $("rewards").innerHTML = REWARDS.map((r,i) => `<li style="--c:${r.c}"><h3>${r.name}</h3><p>${r.text}</p><button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${r.name}: how it works">How it works</button><img src="assets/art/${r.img}.webp" alt="" loading="lazy"></li>`).join("");
-const PLAY = {Crash:"crash/", Mines:"mines/", Dice:"dice/", Walkies:"walkies/"};
+const PLAY = {Crash:"crash/", Mines:"mines/", Dice:"dice/", Walkies:"walkies/", Blackjack:"blackjack/"};
 $("games").innerHTML = GAMES.map((g,i) => `<li style="--c:${g.c}"><h3>${g.name}</h3><p>${g.text}</p><div class="game-go">${PLAY[g.name] ? `<a class="play" href="${PLAY[g.name]}">Play ${g.name}</a>` : `<span class="soon">Coming soon</span>`}<button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${g.name}: how it works">How it works</button></div>${g.name === "Crash" ? `<b id="climb" hidden aria-hidden="true">2.47x</b>` : ""}<img src="assets/art/${g.img}.webp" alt="" loading="lazy"></li>`).join("");
 $("dogs").innerHTML = DOGS.map((d,i) => `<button class="dog" type="button" data-i="${i}" style="--c:${d.c};--h:${d.h}" aria-pressed="false"><b>${d.name}</b><img src="assets/art/${d.id}.webp" alt="" loading="lazy"></button>`).join("");
 
@@ -277,7 +277,7 @@ saved && saved.number ? show(saved) : draw({});
 
 /* embedded Crash / Mines / Dice player: one iframe, switched from the top bar */
 { const frame = $("play-frame"), full = $("play-full"), tabs = document.querySelectorAll(".play-tabs [data-game]");
-  const games = {crash:["crash/","Play Crash — Inu Originals"], mines:["mines/","Play Mines — Inu Originals"], dice:["dice/","Play Dice — Inu Originals"], walkies:["walkies/","Play Walkies — Inu Originals"]};
+  const games = {crash:["crash/","Play Crash — Inu Originals"], mines:["mines/","Play Mines — Inu Originals"], dice:["dice/","Play Dice — Inu Originals"], walkies:["walkies/","Play Walkies — Inu Originals"], blackjack:["blackjack/","Play Blackjack — Inu Originals"]};
   const showGame = game => {
     const [src, title] = games[game] || games.crash;
     frame.src = src;
