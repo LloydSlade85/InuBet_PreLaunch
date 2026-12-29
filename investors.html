@@ -213,6 +213,20 @@ footer{padding:44px 0 56px;color:var(--muted);font-size:15px}
 .cinema video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px}
 .c-go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
 @media(max-width:760px){.cinema{width:100%}.cinema video{border-radius:0}.c-go{padding:0 20px}.c-go .btn{flex:1 1 auto;padding:0 16px}}
+
+.i-film{padding:clamp(22px,3vw,40px) 0 clamp(8px,2vw,20px)}
+.i-film .film-kicker{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.i-film h1{margin-top:10px;font-size:clamp(34px,6vw,68px);line-height:1.02}
+.i-film h1 em{font-style:normal;color:var(--lime)}
+.i-film .film-note{margin-top:8px;color:var(--muted);max-width:60ch}
+.i-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px;margin:22px 0 14px}
+.i-film video:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.i-film .film-foot{color:var(--muted);font-size:13px}
+@media(max-width:760px){
+  .i-film{padding-top:18px}
+  .i-film h1{font-size:clamp(32px,9.2vw,44px);white-space:normal}
+  .i-film video{margin:16px 0 12px;border-radius:10px}
+}
 </style>
 <style>.gate{background:var(--lime);color:var(--ink);min-height:min(100svh,900px);display:grid;align-items:center;padding:110px 0 0}
 .gate-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,6vw,88px);align-items:center}
@@ -329,6 +343,17 @@ main>section:not(.gate):not(.i-hero){padding:clamp(56px,7.5vw,112px) 0}
 <body>
 <header class="top"><a href="#" aria-label="inu.bet, back to top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjIgMTEwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImludS5iZXQiPjxwYXRoIGZpbGw9IiNENEZGM0EiIGQ9Ik0wIDE2LjczOTFIMjEuNTIxN1YxMTBIMFYxNi43MzkxWiIvPjxwYXRoIGZpbGw9IiNENEZGM0EiIGQ9Ik0yNy4wMjE3IDE2LjczOTFINDcuMzQ3OEw2NC4wODcgNjIuMTczOVYxNi43MzkxSDg0LjQxM1YxMTBINjQuMDg3TDQ3LjM0NzggNjQuNTY1MlYxMTBIMjcuMDIxN1YxNi43MzkxWiIvPjxwYXRoIGZpbGw9IiNENEZGM0EiIGQ9Ik04OS45MTMgMEwxMTAuOTU3IDIxLjUyMTdWODEuMzA0M0MxMTAuOTU3IDg4LjQ3ODMgMTEzLjkwNiA5Mi4wNjUyIDExOS44MDQgOTIuMDY1MkMxMjUuNzAzIDkyLjA2NTIgMTI4LjY1MiA4OC40NzgzIDEyOC42NTIgODEuMzA0M1YyMS41MjE3TDE0OS42OTYgMFY4MS4zMDQzQzE0OS42OTYgMTAwLjQzNSAxMzkuNzMyIDExMCAxMTkuODA0IDExMEM5OS44NzY4IDExMCA4OS45MTMgMTAwLjQzNSA4OS45MTMgODEuMzA0M1YwWiIvPjxwYXRoIGZpbGw9IiNBNUE3OEYiIGQ9Ik0xNjguMzk2IDEwMC40NEMxNjcuMDQ2IDEwMC40NCAxNjUuOTYxIDEwMC4wNDQgMTY1LjE0IDk5LjI1MkMxNjQuMzQ4IDk4LjQzMDcgMTYzLjk1MiA5Ny4zNDUzIDE2My45NTIgOTUuOTk2QzE2My45NTIgOTQuNjE3MyAxNjQuMzQ4IDkzLjUzMiAxNjUuMTQgOTIuNzRDMTY1Ljk2MSA5MS45NDggMTY3LjA0NiA5MS41NTIgMTY4LjM5NiA5MS41NTJDMTY5Ljc3NCA5MS41NTIgMTcwLjg2IDkxLjk0OCAxNzEuNjUyIDkyLjc0QzE3Mi40NDQgOTMuNTMyIDE3Mi44NCA5NC42MTczIDE3Mi44NCA5NS45OTZDMTcyLjg0IDk3LjM0NTMgMTcyLjQ0NCA5OC40MzA3IDE3MS42NTIgOTkuMjUyQzE3MC44NiAxMDAuMDQ0IDE2OS43NzQgMTAwLjQ0IDE2OC4zOTYgMTAwLjQ0Wk0xODQuNDgyIDEwMFY2Ny44OEgxOTQuODIyQzE5OC4wNzggNjcuODggMjAwLjY3NCA2OC42MjggMjAyLjYxIDcwLjEyNEMyMDQuNTQ2IDcxLjU5MDcgMjA1LjUxNCA3My41ODUzIDIwNS41MTQgNzYuMTA4QzIwNS41MTQgNzcuNTE2IDIwNS4xNzcgNzguNzQ4IDIwNC41MDIgNzkuODA0QzIwMy44NTcgODAuODYgMjAyLjk3NyA4MS42ODEzIDIwMS44NjIgODIuMjY4QzIwMC43NzcgODIuODU0NyAxOTkuNTg5IDgzLjE0OCAxOTguMjk4IDgzLjE0OFY4My4yOEMxOTkuNzM2IDgzLjI1MDcgMjAxLjA0MSA4My41MTQ3IDIwMi4yMTQgODQuMDcyQzIwMy40MTcgODQuNjI5MyAyMDQuMzg1IDg1LjQ2NTMgMjA1LjExOCA4Ni41OEMyMDUuODUyIDg3LjY5NDcgMjA2LjIxOCA4OS4wNzMzIDIwNi4yMTggOTAuNzE2QzIwNi4yMTggOTIuNTkzMyAyMDUuNzY0IDk0LjIzNiAyMDQuODU0IDk1LjY0NEMyMDMuOTc0IDk3LjAyMjcgMjAyLjcxMyA5OC4wOTMzIDIwMS4wNyA5OC44NTZDMTk5LjQyOCA5OS42MTg3IDE5Ny40NzcgMTAwIDE5NS4yMTggMTAwSDE4NC40ODJaTTE5MC44NjIgOTQuNjc2SDE5NC45NTRDMTk2LjM5MiA5NC42NzYgMTk3LjUyMSA5NC4yOTQ3IDE5OC4zNDIgOTMuNTMyQzE5OS4xNjQgOTIuNzY5MyAxOTkuNTc0IDkxLjcxMzMgMTk5LjU3NCA5MC4zNjRDMTk5LjU3NCA4OS4wMTQ3IDE5OS4xNjQgODcuOTU4NyAxOTguMzQyIDg3LjE5NkMxOTcuNTIxIDg2LjQwNCAxOTYuMzkyIDg2LjAwOCAxOTQuOTU0IDg2LjAwOEgxOTAuODYyVjk0LjY3NlpNMTkwLjg2MiA4MC44MTZIMTk0LjczNEMxOTYuMDI1IDgwLjgxNiAxOTcuMDM3IDgwLjQ3ODcgMTk3Ljc3IDc5LjgwNEMxOTguNTA0IDc5LjEgMTk4Ljg3IDc4LjE2MTMgMTk4Ljg3IDc2Ljk4OEMxOTguODcgNzUuNzg1MyAxOTguNTA0IDc0Ljg2MTMgMTk3Ljc3IDc0LjIxNkMxOTcuMDM3IDczLjU0MTMgMTk2LjAyNSA3My4yMDQgMTk0LjczNCA3My4yMDRIMTkwLjg2MlY4MC44MTZaTTIxMS40ODEgMTAwVjY3Ljg4SDIzMS4yODFWNzMuNTEySDIxNy45NDlWODAuNzI4SDIyOS43NDFWODYuMzZIMjE3Ljk0OVY5NC4zNjhIMjMxLjI4MVYxMDBIMjExLjQ4MVpNMjQ0LjI0NCAxMDBWNzQuMDRIMjM2LjEwNFY2Ny44OEgyNTguOTg0Vjc0LjA0SDI1MC44NDRWMTAwSDI0NC4yNDRaIi8+PC9zdmc+" alt="" width="262" height="110"></a><a class="btn small" href="#deal">See the deal</a></header>
 <main>
+
+<section class="i-film" id="investor-film"><div class="wrap">
+  <p class="film-kicker">Investor film</p>
+  <h1>Robbing a casino is stupid. <em>Owning one isn't.</em></h1>
+  <p class="film-note">37 seconds. Sound on.</p>
+  <video controls playsinline preload="metadata" poster="assets/video/investor-film-poster.jpg">
+    <source src="assets/video/investor-film-phone.mp4" type="video/mp4" media="(max-width:760px)">
+    <source src="assets/video/investor-film.mp4" type="video/mp4">
+  </video>
+  <p class="film-foot">Opening March 2027. 18+</p>
+</div></section>
 
 <section class="v-hero"><div class="wrap split">
   <div><h1>Back the bad dogs.</h1>
