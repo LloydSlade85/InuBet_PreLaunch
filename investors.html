@@ -332,6 +332,29 @@ main>section:not(.gate):not(.i-hero){padding:clamp(56px,7.5vw,112px) 0}
 .v-pay{background:var(--pink);color:var(--ink)}
 .v-ex{margin-top:36px;padding-top:22px;border-top:3px solid var(--ink);max-width:76ch}
 .v-ex h3{font-size:27px;margin-bottom:8px}
+.i-own{background:var(--surface)}
+.i-own .film-kicker{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.i-own h2{margin-top:12px}
+.i-own-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.i-own .lead{max-width:38ch}
+.i-own-sub{margin-top:18px;font-weight:800;font-size:clamp(18px,1.6vw,22px)}
+.i-own-stats{display:grid;gap:12px}
+.i-own-stats li{padding:20px 22px;border-radius:20px;background:var(--page)}
+.i-own-stats b{display:block;font:400 clamp(40px,4.4vw,64px)/1 var(--head);color:var(--lime)}
+.i-own-stats p{margin-top:8px;font-weight:600}
+.i-own-point,.i-own-body,.i-own-close{margin-top:22px;max-width:68ch;font-size:clamp(17px,1.5vw,20px)}
+.i-own-point,.i-own-close{font-weight:800}
+.i-own-coins-label{margin-top:28px;font-weight:800}
+.i-own-coins{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.i-own-coins li{padding:8px 14px;border-radius:999px;background:var(--lime);color:var(--ink);font:800 15px/1 Inter,system-ui,sans-serif}
+.i-own-src{margin-top:28px;color:var(--muted);font-size:13px;line-height:1.5}
+.i-own-src a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){
+  .i-own-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .i-own .lead{max-width:none}
+  .i-own-stats li{padding:18px;width:100%}
+  .i-own-stats b{font-size:48px}
+}
 .v-who{background:var(--surface)}
 .v-who .split{align-items:start}
 .faq{margin-top:clamp(24px,3vw,40px)}
@@ -468,6 +491,31 @@ main>section:not(.gate):not(.i-hero){padding:clamp(56px,7.5vw,112px) 0}
     <div><dt>Liquidity wallet</dt><dd>Money moves only when both sides sign.</dd></div>
     <div><dt>Monthly report</dt><dd>GGR, NGR, FTDs, CPA, bonus cost, spending and liquidity.</dd></div>
   </dl>
+</div></section>
+
+<section class="i-own" id="payments"><div class="wrap">
+  <p class="film-kicker">OUR OWN PAYMENTS</p>
+  <h2>NOBODY ELSE HOLDS THE MONEY.</h2>
+  <div class="i-own-grid">
+    <div>
+      <p class="lead">2026 was the worst year ever for crypto theft. Over $10 billion was stolen, more than double 2025. Binance lost $6.4 billion in one day.</p>
+      <p class="i-own-sub">Casinos are on the menu too.</p>
+    </div>
+    <ul class="i-own-stats">
+      <li><b>$7M</b><p>Duelbits, September: about $7 million gone when its hot wallets were emptied in under an hour.</p></li>
+      <li><b>$3M+</b><p>Gamdom, October: over $3 million gone.</p></li>
+      <li><b>$5M</b><p>November: a group of casinos sharing one bankroll lost about $5 million, because a technology partner they relied on got breached.</p></li>
+    </ul>
+  </div>
+  <p class="i-own-point">That last one is the point. Every outside company holding your money is one more door for somebody to kick in. We don't hand your crypto to a middleman.</p>
+  <p class="i-own-body">inu.bet runs on its own self-custody payments. Your deposit goes into our wallets. The keys stay with us, and payouts are signed by our own systems. No outside processor holds your money, so no outside processor can lose it, freeze it or get hacked with it.</p>
+  <p class="i-own-body">Every wallet gets checked on the way in. AML checks are built in, and Whal3Core scores the risk, so dirty money stays out.</p>
+  <p class="i-own-coins-label">Coins: BTC, ETH, USDT, USDC, SOL, TRX, TON and more.</p>
+  <ul class="i-own-coins">
+    <li>BTC</li><li>ETH</li><li>USDT</li><li>USDC</li><li>SOL</li><li>TRX</li><li>TON</li><li>and more</li>
+  </ul>
+  <p class="i-own-close">The dogs still don't have the keys.</p>
+  <p class="i-own-src">Sources: <a href="https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea" target="_blank" rel="noopener">Chainalysis, 2026</a>; <a href="https://www.vip-grinders.com/research/crypto-casino-hacks/" target="_blank" rel="noopener">public reports</a>.</p>
 </div></section>
 
 <section class="v-who"><div class="wrap">
