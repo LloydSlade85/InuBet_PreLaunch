@@ -332,31 +332,78 @@ main>section:not(.gate):not(.i-hero){padding:clamp(56px,7.5vw,112px) 0}
 .v-pay{background:var(--pink);color:var(--ink)}
 .v-ex{margin-top:36px;padding-top:22px;border-top:3px solid var(--ink);max-width:76ch}
 .v-ex h3{font-size:27px;margin-bottom:8px}
-.i-own{background:var(--surface)}
-.i-own .film-kicker{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.i-own h2{margin-top:12px}
-.i-own-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,48px)}
-.i-own .lead{max-width:38ch}
-.i-own-sub{margin-top:18px;font-weight:800;font-size:clamp(18px,1.6vw,22px)}
-.i-own-stats{display:grid;gap:12px}
-.i-own-stats li{padding:20px 22px;border-radius:20px;background:var(--page)}
-.i-own-stats b{display:block;font:400 clamp(40px,4.4vw,64px)/1 var(--head);color:var(--lime)}
-.i-own-stats p{margin-top:8px;font-weight:600}
-.i-own-point,.i-own-body,.i-own-close{margin-top:22px;max-width:68ch;font-size:clamp(17px,1.5vw,20px)}
-.i-own-point,.i-own-close{font-weight:800}
-.i-own-coins-label{margin-top:28px;font-weight:800}
-.i-own-coins{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.i-own-coins li{padding:8px 14px;border-radius:999px;background:var(--lime);color:var(--ink);font:800 15px/1 Inter,system-ui,sans-serif}
-.i-own-src{margin-top:28px;color:var(--muted);font-size:13px;line-height:1.5}
-.i-own-src a{text-decoration:underline;text-underline-offset:3px}
+.i-own{background:var(--page);color:var(--text)}
+.i-own .film-kicker,.v-who .film-kicker{color:var(--lime);font:700 14px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.i-own h2,.v-who h2{margin-top:14px;font-size:clamp(48px,7.2vw,104px);max-width:12ch}
+.i-own-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px clamp(20px,3vw,40px);align-items:center;margin-top:clamp(28px,4vw,52px);padding:clamp(22px,3vw,36px);border-radius:24px;background:var(--surface)}
+.i-own-hero b{font:400 clamp(72px,12vw,148px)/.85 var(--head);color:var(--lime)}
+.i-own-hero p{font-size:clamp(20px,2.1vw,30px);font-weight:700;line-height:1.25}
+.i-own-label{margin-top:clamp(36px,5vw,64px);font:400 clamp(28px,3vw,42px)/1.05 var(--head);text-transform:uppercase}
+.i-own-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.i-own-cards li{display:flex;flex-direction:column;min-height:100%;padding:22px 22px 24px;border-radius:22px;background:var(--surface)}
+.i-own-cards b{font:400 clamp(48px,5vw,72px)/.9 var(--head);color:var(--lime)}
+.i-own-cards span{margin-top:14px;color:var(--muted);font:700 13px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.i-own-cards p{margin-top:10px;font-weight:700;font-size:17px}
+.i-own-cards .point{background:var(--lime);color:var(--ink);box-shadow:0 0 0 3px var(--lime)}
+.i-own-cards .point b{color:var(--ink)}
+.i-own-cards .point span,.i-own-cards .point p{color:var(--ink)}
+.i-own-tag{align-self:start;margin-bottom:12px;padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--lime);font:800 12px/1 Inter,system-ui,sans-serif}
+.i-own-pull{margin-top:clamp(32px,4vw,52px);font:400 clamp(32px,3.8vw,56px)/1.02 var(--head);text-transform:uppercase}
+.i-own-vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:clamp(28px,4vw,44px)}
+.i-own-vs article{padding:24px;border-radius:22px;background:var(--surface)}
+.i-own-vs h3{font-size:clamp(28px,3vw,40px)}
+.i-own-vs ul{display:grid;gap:12px;margin-top:18px}
+.i-own-vs li{padding-top:12px;border-top:2px solid var(--line);font-weight:700}
+.i-own-vs .win{background:var(--lime);color:var(--ink)}
+.i-own-vs .win li{border-top-color:rgb(12 13 10/.25)}
+.i-own-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;margin-top:14px}
+.i-own-check,.i-own-coinbox{padding:24px;border-radius:22px;background:var(--surface)}
+.i-own-coinbox{display:flex;align-items:center}
+.i-own-check h3,.i-own-coinbox h3{font-size:clamp(26px,2.4vw,34px)}
+.i-own-check p{margin-top:10px;font-weight:650;max-width:36ch}
+.i-own-coins{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.i-own-coins li{padding:10px 14px;border-radius:999px;background:var(--lime);color:var(--ink);font:800 15px/1 Inter,system-ui,sans-serif}
+.i-own-sign{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-top:clamp(32px,4vw,52px)}
+.i-own-sign p{font:400 clamp(36px,4.4vw,64px)/1 var(--head);text-transform:uppercase;max-width:12ch}
+.i-own-sign img{width:min(220px,42vw);height:auto}
+.i-own-src{margin-top:20px;color:var(--muted);font-size:15px;line-height:1.5}
+.i-own-src a{display:inline-block;padding:10px 2px;text-decoration:underline;text-underline-offset:3px}
+.v-who{background:var(--wall);color:var(--ink)}
+.v-who .film-kicker{color:var(--ink)}
+.v-who h2{max-width:14ch}
+.who-name{margin-top:16px;font:700 15px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.who-quote{margin-top:clamp(22px,3vw,36px);max-width:20ch;font:400 clamp(36px,4.8vw,68px)/1.02 var(--head);text-transform:uppercase}
+.who-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 36px;margin-top:22px}
+.who-intro,.who-lead{font-size:clamp(18px,1.6vw,22px);font-weight:700;line-height:1.35}
+.who-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,44px)}
+.who-grid article{padding:22px;border-radius:22px;background:var(--ink);color:var(--text)}
+.who-grid article:last-child{grid-column:span 2}
+.who-grid span{color:var(--lime);font:700 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.who-grid h3{margin-top:10px;font-size:clamp(32px,3vw,44px);color:var(--lime)}
+.who-grid p{margin-top:10px;font-weight:650}
+.who-grid a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.who-back{margin-top:clamp(28px,4vw,44px)}
+.who-back h3{font-size:clamp(28px,3vw,42px)}
+.who-back ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.who-back li{display:flex;flex-direction:column;justify-content:center;min-height:112px;padding:18px;border-radius:18px;background:rgb(12 13 10/.08);font-weight:700}
+.who-back b{display:block;font:400 28px/1 var(--head);text-transform:uppercase;margin-bottom:6px}
+.who-note{margin-top:12px;font-weight:800}
+.who-close{margin-top:clamp(28px,4vw,44px);max-width:68ch;font-size:clamp(18px,1.6vw,22px);font-weight:700;line-height:1.35}
+.who-end{margin-top:16px;font:400 clamp(32px,3.6vw,52px)/1 var(--head);text-transform:uppercase;max-width:16ch}
 @media(max-width:860px){
-  .i-own-grid{grid-template-columns:minmax(0,1fr);gap:22px}
-  .i-own .lead{max-width:none}
-  .i-own-stats li{padding:18px;width:100%}
-  .i-own-stats b{font-size:48px}
+  .i-own h2,.v-who h2{font-size:clamp(42px,12vw,64px);max-width:none}
+  .i-own-hero,.i-own-cards,.i-own-vs,.i-own-row,.i-own-sign,.who-grid,.who-back ul{grid-template-columns:minmax(0,1fr)}
+  .i-own-hero{align-items:start}
+  .i-own-hero b{font-size:84px}
+  .i-own-pull,.who-quote{max-width:none;font-size:clamp(32px,9vw,44px)}
+  .who-grid article:last-child{grid-column:auto}
+  .i-own-coinbox{display:block}
+  .who-copy{grid-template-columns:minmax(0,1fr)}
+  .who-back li{min-height:121px}
+  .who-close{max-width:none}
+  .i-own-sign img{width:min(200px,58vw);justify-self:center}
+  .who-end{max-width:none}
 }
-.v-who{background:var(--surface)}
-.v-who .split{align-items:start}
 .faq{margin-top:clamp(24px,3vw,40px)}
 .faq details{border-top:2px solid var(--line)}
 .faq summary{cursor:pointer;padding:20px 0;font-weight:800;font-size:19px}
@@ -496,45 +543,79 @@ main>section:not(.gate):not(.i-hero){padding:clamp(56px,7.5vw,112px) 0}
 <section class="i-own" id="payments"><div class="wrap">
   <p class="film-kicker">OUR OWN PAYMENTS</p>
   <h2>NOBODY ELSE HOLDS THE MONEY.</h2>
-  <div class="i-own-grid">
-    <div>
-      <p class="lead">2026 was the worst year ever for crypto theft. Over $10 billion was stolen, more than double 2025. Binance lost $6.4 billion in one day.</p>
-      <p class="i-own-sub">Casinos are on the menu too.</p>
-    </div>
-    <ul class="i-own-stats">
-      <li><b>$7M</b><p>Duelbits, September: about $7 million gone when its hot wallets were emptied in under an hour.</p></li>
-      <li><b>$3M+</b><p>Gamdom, October: over $3 million gone.</p></li>
-      <li><b>$5M</b><p>November: a group of casinos sharing one bankroll lost about $5 million, because a technology partner they relied on got breached.</p></li>
-    </ul>
+  <div class="i-own-hero">
+    <b>$10B+</b>
+    <p>stolen in crypto hacks in 2026, more than double 2025. Binance lost $6.4 billion in one day.</p>
   </div>
-  <p class="i-own-point">That last one is the point. Every outside company holding your money is one more door for somebody to kick in. We don't hand your crypto to a middleman.</p>
-  <p class="i-own-body">inu.bet runs on its own self-custody payments. Your deposit goes into our wallets. The keys stay with us, and payouts are signed by our own systems. No outside processor holds your money, so no outside processor can lose it, freeze it or get hacked with it.</p>
-  <p class="i-own-body">Every wallet gets checked on the way in. AML checks are built in, and Whal3Core scores the risk, so dirty money stays out.</p>
-  <p class="i-own-coins-label">Coins: BTC, ETH, USDT, USDC, SOL, TRX, TON and more.</p>
-  <ul class="i-own-coins">
-    <li>BTC</li><li>ETH</li><li>USDT</li><li>USDC</li><li>SOL</li><li>TRX</li><li>TON</li><li>and more</li>
+  <p class="i-own-label">Casinos are on the menu too.</p>
+  <ul class="i-own-cards">
+    <li><b>$7M</b><span>Duelbits, September</span><p>Hot wallets emptied in under an hour.</p></li>
+    <li><b>$3M+</b><span>Gamdom, October</span><p>Gone from its hot wallets.</p></li>
+    <li class="point"><em class="i-own-tag">This is the point.</em><b>$5M</b><span>November</span><p>Casinos sharing one bankroll, hit through a technology partner.</p></li>
   </ul>
-  <p class="i-own-close">The dogs still don't have the keys.</p>
+  <p class="i-own-pull">Every outside company holding your money is one more door for somebody to kick in. We don't hand your crypto to a middleman.</p>
+  <div class="i-own-vs">
+    <article>
+      <h3>Most casinos</h3>
+      <ul>
+        <li>A payment company holds your crypto</li>
+        <li>Their keys, their servers</li>
+        <li>One more company to get hacked</li>
+      </ul>
+    </article>
+    <article class="win">
+      <h3>inu.bet</h3>
+      <ul>
+        <li>Your deposit goes into our wallets</li>
+        <li>The keys stay with us, and payouts are signed by our own systems</li>
+        <li>No outside processor can lose it, freeze it or get hacked with it</li>
+      </ul>
+    </article>
+  </div>
+  <div class="i-own-row">
+    <article class="i-own-check">
+      <h3>Checked on the way in</h3>
+      <p>AML checks are built in, and Whal3Core scores the risk, so dirty money stays out.</p>
+    </article>
+    <article class="i-own-coinbox">
+      <ul class="i-own-coins">
+        <li>BTC</li><li>ETH</li><li>USDT</li><li>USDC</li><li>SOL</li><li>TRX</li><li>TON</li><li>and more</li>
+      </ul>
+    </article>
+  </div>
+  <div class="i-own-sign">
+    <p>The dogs still don't have the keys.</p>
+    <img src="assets/art/brenda.webp" alt="Brenda" width="440" height="760">
+  </div>
   <p class="i-own-src">Sources: <a href="https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea" target="_blank" rel="noopener">Chainalysis, 2026</a>; <a href="https://www.vip-grinders.com/research/crypto-casino-hacks/" target="_blank" rel="noopener">public reports</a>.</p>
 </div></section>
 
 <section class="v-who"><div class="wrap">
-  <p class="film-kicker">SOMEBODY HAS TO BE THE ADULT.</p>
-  <div class="split" style="margin-top:clamp(28px,4vw,48px)">
-    <div><h3 class="name">LLOYD SLADE, CEO</h3>
-    <p class="lead">The dogs run the casino. Lloyd runs the dogs.</p>
-    <p class="bio">He started as an affiliate. Then he ran the casino. He has watched money leak from both ends, so he knows where the holes are.</p>
-    <p class="bio">He founded Aff-Starter, which has run affiliate programmes for 50+ casino brands. He co-founded Pain.bet and runs it. He co-owns Wag3r, a B2B casino platform that other operators build on.</p>
-    <p class="bio">He makes games too. He co-founded Kaamos Studios with the people behind Platipus and AirDice. QTech Games liked it enough to become a partner and a shareholder, and QTech puts games on 5,000+ casino brands. The rest of the money came from people who know exactly how this business works: Dinos Stranomitis, who co-founded Altenar, and Team México, the Raiders' betting partner in Mexico. None of them are dogs. We checked.</p>
-    <p class="bio">Then he got tired of guessing. A first deposit tells you almost nothing about a player. So he built Whal3Core. It reads the wallet behind every crypto deposit and tells the casino who just walked in: fraud risk, compliance risk, VIP or not. AWS wrote <a href="https://aws.amazon.com/solutions/case-studies/aff-starter-bedrock/" target="_blank" rel="noopener noreferrer">a case study</a> about it.</p>
-    <p class="bio">inu.bet puts all of it under one roof. The dogs bring the players in, the games keep them, and the data says which ones to keep.</p>
-    <p class="bio">The dogs are still not allowed near the money.</p></div>
-    <dl class="nums one">
-      <div><dt>40+</dt><dd>casino brands run by his agency, Aff-Starter</dd></div>
-      <div><dt>AWS case study</dt><dd>on the player intelligence his team built</dd></div>
-      <div><dt>3 companies</dt><dd>in one group: casino platform, player intelligence and acquisition</dd></div>
-    </dl>
+  <h2>SOMEBODY HAS TO BE THE ADULT.</h2>
+  <p class="who-name">LLOYD SLADE, CEO</p>
+  <p class="who-quote">The dogs run the casino. Lloyd runs the dogs.</p>
+  <div class="who-copy">
+    <p class="who-intro">He started as an affiliate. Then he ran the casino. He has watched money leak from both ends, so he knows where the holes are.</p>
+    <p class="who-lead">Then he got tired of guessing. A first deposit tells you almost nothing about a player.</p>
   </div>
+  <div class="who-grid">
+    <article><span>Founder</span><h3>Aff-Starter</h3><p>Has run affiliate programmes for 50+ casino brands.</p></article>
+    <article><span>Co-founder &amp; CEO</span><h3>Pain.bet</h3><p>Co-founded it and runs it.</p></article>
+    <article><span>Co-owner</span><h3>Wag3r</h3><p>A B2B casino platform that other operators build on.</p></article>
+    <article><span>Co-founder</span><h3>Kaamos Studios</h3><p>Makes games, with the people behind Platipus and AirDice.</p></article>
+    <article><span>Built it</span><h3>Whal3Core</h3><p>Reads the wallet behind every crypto deposit and tells the casino who just walked in: fraud risk, compliance risk, VIP or not. AWS wrote <a href="https://aws.amazon.com/solutions/case-studies/aff-starter-bedrock/" target="_blank" rel="noopener noreferrer">a case study</a> about it.</p></article>
+  </div>
+  <div class="who-back">
+    <h3>Backed by people who know the business</h3>
+    <ul>
+      <li><b>QTech Games</b>partner and shareholder, puts games on 5,000+ casino brands</li>
+      <li><b>Dinos Stranomitis</b>co-founder of Altenar</li>
+      <li><b>Team México</b>the Raiders' betting partner in Mexico</li>
+    </ul>
+    <p class="who-note">None of them are dogs. We checked.</p>
+  </div>
+  <p class="who-close">inu.bet puts all of it under one roof. The dogs bring the players in, the games keep them, and the data says which ones to keep.</p>
+  <p class="who-end">The dogs are still not allowed near the money.</p>
 </div></section>
 
 <section><div class="wrap">
