@@ -235,33 +235,6 @@ form .fine{margin-top:14px}
   .memes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* own payments */
-.pay{padding:clamp(56px,7vw,104px) 0;border-top:1px solid var(--line);background:var(--surface)}
-.pay-kicker{font:700 14px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--lime);letter-spacing:.02em}
-.pay h2{margin-top:12px;font-size:clamp(44px,5.4vw,76px);max-width:14ch}
-.pay-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,48px)}
-.pay .lead{max-width:36ch}
-.pay-sub{margin-top:18px;font-weight:800;font-size:clamp(18px,1.6vw,22px)}
-.pay-stats{display:grid;gap:12px}
-.pay-stats li{padding:20px 22px;border:1px solid var(--line);border-radius:20px;background:var(--page)}
-.pay-stats b{display:block;font:400 clamp(40px,4.4vw,64px)/1 var(--head);color:var(--lime)}
-.pay-stats p{margin-top:8px;font-weight:600}
-.pay-point,.pay-body,.pay-close{margin-top:22px;max-width:68ch;font-size:clamp(17px,1.5vw,20px)}
-.pay-point{font-weight:800}
-.pay-coins-label{margin-top:28px;font-weight:800}
-.pay-coins{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.pay-coins li{padding:8px 14px;border-radius:999px;background:var(--lime);color:var(--ink);font:800 15px/1 Inter,system-ui,sans-serif}
-.pay-close{font-weight:800}
-.pay-src{margin-top:28px;color:var(--muted);font-size:13px;line-height:1.5}
-.pay-src a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:860px){
-  .pay-grid{grid-template-columns:minmax(0,1fr);gap:22px}
-  .pay h2{font-size:clamp(40px,11vw,56px);max-width:none}
-  .pay .lead{max-width:none}
-  .pay-stats li{padding:18px}
-  .pay-stats b{font-size:48px}
-}
-
 /* Barcelona meetings */
 .meet{padding:clamp(56px,7vw,104px) 0;border-top:1px solid var(--line);background:var(--page)}
 .meet-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:clamp(28px,4vw,64px);align-items:center}
