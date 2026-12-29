@@ -390,8 +390,31 @@ main>section:not(.gate):not(.i-hero){padding:clamp(56px,7.5vw,112px) 0}
 .who-note{margin-top:12px;font-weight:800}
 .who-close{margin-top:clamp(28px,4vw,44px);max-width:68ch;font-size:clamp(18px,1.6vw,22px);font-weight:700;line-height:1.35}
 .who-end{margin-top:16px;font:400 clamp(32px,3.6vw,52px)/1 var(--head);text-transform:uppercase;max-width:16ch}
+.i-games{background:var(--lime);color:var(--ink)}
+.i-games .film-kicker{color:var(--ink);font:700 14px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.i-games h2{margin-top:14px;max-width:18ch;font-size:clamp(52px,7.6vw,112px)}
+.i-games-lead{margin-top:22px;max-width:64ch;font-size:clamp(18px,1.7vw,24px);font-weight:750;line-height:1.35}
+.i-games-note{margin-top:10px;max-width:64ch;color:rgb(12 13 10/.68);font-size:15px;font-weight:650;line-height:1.4}
+.i-games-art{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,44px)}
+.i-games-art figure{margin:0;padding:14px 12px 16px;border-radius:22px;background:var(--ink);text-align:center}
+.i-games-art img{width:min(168px,100%);height:auto;margin-inline:auto}
+.i-games-art figcaption{margin-top:6px;color:var(--lime);font:400 clamp(26px,2.4vw,34px)/1 var(--head);text-transform:uppercase}
+.i-games-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.i-games-tiles article{display:flex;flex-direction:column;justify-content:center;padding:22px;border-radius:22px;background:var(--ink);color:var(--text)}
+.i-games-tiles .glyph{font:400 52px/.9 var(--head);color:var(--lime)}
+.i-games-tiles h3{margin-top:14px;font-size:clamp(26px,2.3vw,34px);color:var(--lime)}
+.i-games-tiles p{margin-top:10px;font-weight:650;line-height:1.35}
+.i-games-fun{margin-top:clamp(28px,4vw,48px);max-width:18ch;font:400 clamp(40px,5vw,72px)/1 var(--head);text-transform:uppercase}
+.i-games-why{margin-top:clamp(22px,3vw,32px);padding:clamp(22px,3vw,32px);border-radius:24px;background:var(--ink);color:var(--text)}
+.i-games-why h3{font-size:clamp(28px,3vw,42px);color:var(--lime)}
+.i-games-why ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.i-games-why li{display:flex;align-items:center;min-height:84px;padding:16px 18px;border-radius:16px;background:rgb(212 255 58/.14);font-size:17px;font-weight:750;line-height:1.35}
 @media(max-width:860px){
-  .i-own h2,.v-who h2{font-size:clamp(42px,12vw,64px);max-width:none}
+  .i-own h2,.v-who h2,.i-games h2{font-size:clamp(42px,12vw,64px);max-width:none}
+  .i-games-lead,.i-games-note,.i-games-fun{max-width:none}
+  .i-games-art{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .i-games-tiles,.i-games-why ul{grid-template-columns:minmax(0,1fr)}
+  .i-games-fun{font-size:clamp(34px,10vw,48px)}
   .i-own-hero,.i-own-cards,.i-own-vs,.i-own-row,.i-own-sign,.who-grid,.who-back ul{grid-template-columns:minmax(0,1fr)}
   .i-own-hero{align-items:start}
   .i-own-hero b{font-size:84px}
@@ -588,6 +611,33 @@ main>section:not(.gate):not(.i-hero){padding:clamp(56px,7.5vw,112px) 0}
     <img src="assets/art/brenda.webp" alt="Brenda" width="440" height="760">
   </div>
   <p class="i-own-src">Sources: <a href="https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea" target="_blank" rel="noopener">Chainalysis, 2026</a>; <a href="https://www.vip-grinders.com/research/crypto-casino-hacks/" target="_blank" rel="noopener">public reports</a>.</p>
+</div></section>
+
+<section class="i-games" id="games"><div class="wrap">
+  <p class="film-kicker">OUR OWN GAMES</p>
+  <h2>WE BUILT THE ORIGINALS OURSELVES.</h2>
+  <p class="i-games-lead">Our nine Inu Originals, Crash, Mines, Dice and the rest, run on our own remote game server. Our code, our maths, our servers. On these games, no supplier sets the rules and no supplier takes a cut.</p>
+  <p class="i-games-note">Slots, live tables and sports come from licensed partners as usual.</p>
+  <div class="i-games-art">
+    <figure><img src="assets/art/g-crash.webp" alt="Crash" width="520" height="520"><figcaption>Crash</figcaption></figure>
+    <figure><img src="assets/art/g-mines.webp" alt="Mines" width="500" height="505"><figcaption>Mines</figcaption></figure>
+    <figure><img src="assets/art/g-dice.webp" alt="Dice" width="485" height="505"><figcaption>Dice</figcaption></figure>
+    <figure><img src="assets/art/g-towers.webp" alt="Towers" width="500" height="505"><figcaption>Towers</figcaption></figure>
+  </div>
+  <div class="i-games-tiles">
+    <article><span class="glyph">01</span><h3>Originals certified by launch</h3><p>Every Original will be independently certified before we open.</p></article>
+    <article><span class="glyph">02</span><h3>Provably fair</h3><p>Every round of an Original is provably fair, so players can check any result themselves.</p></article>
+    <article><span class="glyph">03</span><h3>Our own server</h3><p>Our code, our maths, our servers.</p></article>
+  </div>
+  <p class="i-games-fun">Nobody has to take a dog's word for it.</p>
+  <div class="i-games-why">
+    <h3>Why it matters</h3>
+    <ul>
+      <li>On the Originals we keep the margin a game supplier would take.</li>
+      <li>We ship a new game whenever we want.</li>
+      <li>Security stays in our hands.</li>
+    </ul>
+  </div>
 </div></section>
 
 <section class="v-who"><div class="wrap">
