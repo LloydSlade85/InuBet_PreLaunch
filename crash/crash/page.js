@@ -111,7 +111,7 @@ addEventListener("keydown", (e) => { if (e.code !== "Space" || e.repeat || docum
 /* ---- the server speaks ---- */
 server.addEventListener("state", ({ detail: d }) => {
   if (d.phase === "betting") {
-    lastCount = 0; $("live").hidden = true; scene.betting(d.startsAt, server.wait); audio.intensity(0); audio.setWind(0); $("c-lock").textContent = d.lock;
+    lastCount = 0; $("live").hidden = true; scene.betting(d.startsAt, server.wait); audio.intensity(0); $("c-lock").textContent = d.lock;
     if (queued) { queued = false; place(); } else nextAuto();
     seats();
   } else if (d.phase === "flying") { lastMark = 0; scene.fly(d.startedAt); audio.play("takeoff"); audio.intensity(1); head("fly", "1.00x", "Going up"); seats(); }
@@ -124,11 +124,11 @@ server.addEventListener("others", ({ detail }) => { scene.others(detail.gone); a
 server.addEventListener("cashout", ({ detail: d }) => {
   if (auto) auto.net += d.paid - d.bet;
   const s = d.how === "max" ? "Biggest win. We cashed you out" : `Paid. You got out at ${times(d.at)}`;
-  head("win", `${money(d.paid)} USDT`, s); say(`${money(d.paid)} USDT paid at ${times(d.at)}`); scene.jumpOff(d.paid, d.at); buzz([18, 40, 18]); audio.play("win", d.at); audio.setWind(.1); audio.intensity(1);
+  head("win", `${money(d.paid)} USDT`, s); say(`${money(d.paid)} USDT paid at ${times(d.at)}`); scene.jumpOff(d.paid, d.at); buzz([18, 40, 18]); audio.play("win", d.at); audio.intensity(1);
   $("live").hidden = false; bank(true); seats(); button();
 });
 server.addEventListener("over", ({ detail: d }) => {
-  scene.over(d.end); audio.stopMusic(.55); audio.setWind(0); audio.play("rip");
+  scene.over(d.end); audio.stopMusic(.55); audio.play("rip");
   if (d.me?.paid || d.me?.out) { $("sub").textContent = `You got out at ${times(d.me.out)}. The round ended at ${times(d.end)}`; $("live").hidden = true; }
   else if (d.me) { if (auto) auto.net -= d.me.bet; const s = `The rug was pulled. Your ${money(d.me.bet)} USDT bet is lost.`; head("lost", times(d.end), s); say(s); buzz(70); }
   else head("over", times(d.end), "The rug was pulled");
@@ -197,7 +197,7 @@ function frame(now) {
     if (s !== lastCount) { if (lastCount && s <= 3 && s > 0) { audio.play("count", s); nudge(); } lastCount = s; }
   } else if (server.phase === "flying") {
     const m = multiplierAt(performance.now() - server.startedAt);
-    if (server.me?.out) $("live").textContent = `Still flying ${times(m)}`; else { big(times(m)); if (inAir()) button(m); audio.setWind(Math.min(1, .15 + Math.log(m / 100) / 4)); audio.intensity(m >= 1000 ? 4 : m >= 400 ? 3 : m >= 180 ? 2 : 1); }
+    if (server.me?.out) $("live").textContent = `Still flying ${times(m)}`; else { big(times(m)); if (inAir()) button(m); audio.intensity(m >= 1000 ? 4 : m >= 400 ? 3 : m >= 180 ? 2 : 1); }
     const k = MARKS.findLast((x) => x <= m) || 0; if (k > lastMark) { lastMark = k; if (!server.me?.out) { audio.play("milestone"); scene.milestone(); nudge(); } }
   }
   if (shownBalance !== server.balance) { const d = server.balance - shownBalance; shownBalance = Math.abs(d) < 2 || scene.calm ? server.balance : shownBalance + Math.round(d * Math.min(1, dt * 9)) || server.balance; if (Math.abs(server.balance - shownBalance) < 2) shownBalance = server.balance; $("balance").textContent = money(shownBalance); }
