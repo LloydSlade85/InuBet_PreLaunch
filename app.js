@@ -30,11 +30,22 @@ const GAMES = [
   {c:"#ff6b8b", img:"g-towers", name:"Towers", text:"Climb on Easy, Medium or Hard.",
    how:[["The climb","Pick one door on each floor."],["You win","Every floor pays more than the last. Cash out when you like."],["You lose","Open the wrong door and you are back on the ground."],["How risky","Easy, Medium or Hard. Hard pays the most and forgives the least."]]},
   {c:"#d4ff3a", img:"g-dice",   name:"Dice",   text:"Pick a number. Roll.",
-   how:[["The roll","Pick a number and roll."],["You win","If the roll lands under your number."],["How risky","A lower number pays more and wins less often. You see your chance before you roll."],["Max Bet's system","There is no system."]]}
+   how:[["The roll","Pick a number and roll."],["You win","If the roll lands under your number."],["How risky","A lower number pays more and wins less often. You see your chance before you roll."],["Max Bet's system","There is no system."]]},
+  {c:"#b79bff", img:"moby",   name:"Plinko", text:"Moby drops through the pegs in his whale suit.",
+   how:[["Plinko","Moby drops through the pegs in his whale suit."],["Rows and risk","8 to 16 rows, three risk levels."]]},
+  {c:"#7fd4ff", img:"pack",   name:"Limbo",  text:"Inu swings a fairground hammer.",
+   how:[["Limbo","Inu swings a fairground hammer."],["The pick","Pick a multiplier and win if the puck passes it."]]},
+  {c:"#ffc53d", img:"max",    name:"Keno",   text:"Max Bet and his \"lucky\" numbers.",
+   how:[["Keno","Max Bet and his \"lucky\" numbers."],["The draw","Pick up to 10 of 40 numbers, then 10 are drawn."]]},
+  {c:"#7be07b", img:"paws",   name:"Walkies", text:"Paper Paws panics across traffic.",
+   how:[["Walkies","Paper Paws panics across traffic."],["The lanes","Each lane pays more, cash out any time."]]},
+  {c:"#fbf6e6", img:"brenda", name:"Blackjack", text:"Brenda deals.",
+   how:[["Blackjack","Brenda deals."],["The play","Hit, stand, double, split."]]}
 ];
 
 $("rewards").innerHTML = REWARDS.map((r,i) => `<li style="--c:${r.c}"><h3>${r.name}</h3><p>${r.text}</p><button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${r.name}: how it works">How it works</button><img src="assets/art/${r.img}.webp" alt="" loading="lazy"></li>`).join("");
-$("games").innerHTML = GAMES.map((g,i) => `<li style="--c:${g.c}"><h3>${g.name}</h3><p>${g.text}</p><div class="game-go">${i === 0 ? `<a class="play" href="crash/">Play Crash</a>` : i === 1 ? `<a class="play" href="mines/">Play Mines</a>` : i === 3 ? `<a class="play" href="dice/">Play Dice</a>` : ""}<button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${g.name}: how it works">How it works</button></div>${i ? "" : `<b id="climb" aria-hidden="true">2.47x</b><svg viewBox="0 0 440 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 168C242 168 374 94 440 0"/></svg>`}<img src="assets/art/${g.img}.webp" alt="" loading="lazy"></li>`).join("");
+const PLAY = {Crash:"crash/", Mines:"mines/", Dice:"dice/", Walkies:"walkies/"};
+$("games").innerHTML = GAMES.map((g,i) => `<li style="--c:${g.c}"><h3>${g.name}</h3><p>${g.text}</p><div class="game-go">${PLAY[g.name] ? `<a class="play" href="${PLAY[g.name]}">Play ${g.name}</a>` : `<span class="soon">Coming soon</span>`}<button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${g.name}: how it works">How it works</button></div>${g.name === "Crash" ? `<b id="climb" hidden aria-hidden="true">2.47x</b>` : ""}<img src="assets/art/${g.img}.webp" alt="" loading="lazy"></li>`).join("");
 $("dogs").innerHTML = DOGS.map((d,i) => `<button class="dog" type="button" data-i="${i}" style="--c:${d.c};--h:${d.h}" aria-pressed="false"><b>${d.name}</b><img src="assets/art/${d.id}.webp" alt="" loading="lazy"></button>`).join("");
 
 /* a reward or a game opens in a dialog */
@@ -266,7 +277,7 @@ saved && saved.number ? show(saved) : draw({});
 
 /* embedded Crash / Mines / Dice player: one iframe, switched from the top bar */
 { const frame = $("play-frame"), full = $("play-full"), tabs = document.querySelectorAll(".play-tabs [data-game]");
-  const games = {crash:["crash/","Play Crash — Inu Originals"], mines:["mines/","Play Mines — Inu Originals"], dice:["dice/","Play Dice — Inu Originals"]};
+  const games = {crash:["crash/","Play Crash — Inu Originals"], mines:["mines/","Play Mines — Inu Originals"], dice:["dice/","Play Dice — Inu Originals"], walkies:["walkies/","Play Walkies — Inu Originals"]};
   const showGame = game => {
     const [src, title] = games[game] || games.crash;
     frame.src = src;
