@@ -44,7 +44,7 @@ const GAMES = [
 ];
 
 $("rewards").innerHTML = REWARDS.map((r,i) => `<li style="--c:${r.c}"><h3>${r.name}</h3><p>${r.text}</p><button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${r.name}: how it works">How it works</button><img src="assets/art/${r.img}.webp" alt="" loading="lazy"></li>`).join("");
-const PLAY = {Crash:"crash/", Mines:"mines/", Dice:"dice/", Walkies:"walkies/", Blackjack:"blackjack/", Plinko:"plinko/", Limbo:"limbo/", Keno:"keno/"};
+const PLAY = {Crash:"crash/", Mines:"mines/", Towers:"towers/", Dice:"dice/", Walkies:"walkies/", Blackjack:"blackjack/", Plinko:"plinko/", Limbo:"limbo/", Keno:"keno/"};
 $("games").innerHTML = GAMES.map((g,i) => `<li style="--c:${g.c}"><h3>${g.name}</h3><p>${g.text}</p><div class="game-go">${PLAY[g.name] ? `<a class="play" href="${PLAY[g.name]}">Play ${g.name}</a>` : `<span class="soon">Coming soon</span>`}<button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${g.name}: how it works">How it works</button></div>${g.name === "Crash" ? `<b id="climb" hidden aria-hidden="true">2.47x</b>` : ""}<img src="assets/art/${g.img}.webp" alt="" loading="lazy"></li>`).join("");
 $("dogs").innerHTML = DOGS.map((d,i) => `<button class="dog" type="button" data-i="${i}" style="--c:${d.c};--h:${d.h}" aria-pressed="false"><b>${d.name}</b><img src="assets/art/${d.id}.webp" alt="" loading="lazy"></button>`).join("");
 
