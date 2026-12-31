@@ -1,4 +1,4 @@
-import { lock, isSeed, drawNumbers, pick } from "./core/fair.js?v=17";
+import { lock, isSeed, drawNumbers, pick } from "./core/fair.js?v=18";
 const $ = id => document.getElementById(id);
 
 /* the nine games */
