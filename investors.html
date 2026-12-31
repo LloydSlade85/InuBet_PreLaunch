@@ -245,6 +245,8 @@ main h1:focus{outline:0}
 main>section:not(.gate):not(.i-hero){padding:clamp(64px,8vw,112px) 0}
 .i-deal{background:var(--lime);color:var(--ink)}
 .i-paper{margin-top:28px}
+.i-commit{margin-top:28px;padding:18px 20px;border-radius:16px;background:var(--ink);color:var(--lime);font-weight:700;font-size:clamp(17px,1.5vw,20px);line-height:1.4}
+.i-commit b{font-weight:800}
 .i-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,44px);margin:clamp(36px,4.5vw,64px) 0 0}
 @media(min-width:901px){.i-deal .i-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .i-facts dt,.i-steps h3{font:400 clamp(26px,2.3vw,34px)/1.08 var(--head);text-transform:uppercase}
@@ -297,6 +299,15 @@ main>section:not(.gate):not(.i-hero){padding:clamp(64px,8vw,112px) 0}
 .three-up{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(20px,3vw,44px);margin-top:clamp(30px,4vw,52px)}
 .three-up h3{font-size:clamp(25px,2.2vw,32px)}
 .three-up p{margin-top:8px}
+.i-budget .three-up>div:first-child{grid-column:1/-1}
+.i-budget .three-up>div:first-child p{max-width:68ch;font-weight:600}
+@media(min-width:821px){
+  .i-budget .three-up{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .i-budget .three-up>div:nth-child(2),.i-budget .three-up>div:nth-child(3),.i-budget .three-up>div:nth-child(4){grid-column:span 2}
+  .i-budget .three-up>div:nth-child(5),.i-budget .three-up>div:nth-child(6){grid-column:span 3}
+}
+.i-why{margin-top:18px;padding:16px 18px;border:3px solid var(--ink);border-radius:16px;background:var(--lime);color:var(--ink);font-weight:600;max-width:68ch}
+.i-why b{font-weight:800}
 .v-plat{background:var(--surface)}
 .points{margin-top:26px;display:grid;gap:18px}
 .points b{display:block;font:400 25px/1.15 var(--head);text-transform:uppercase}
@@ -528,16 +539,17 @@ footer a,main a:not(.btn),.fine a{display:inline-flex;align-items:center;min-hei
   </div>
   <dl class="i-facts">
     <div><dt>What you own</dt><dd>Equity in inu.bet. The casino platform is a separate business.</dd></div>
-    <div><dt>What it includes</dt><dd>The €1m covers player liquidity and running costs.</dd></div>
+    <div><dt>What it includes</dt><dd>The €1m covers running costs and growth. Player liquidity is the separate €250k pool.</dd></div>
     <div><dt>How it is paid</dt><dd>Paid in four tranches: 25% pre-launch upfront, 25% at Q1 end, 25% at Q2 end, and 25% at Q3 end. Equity is released with each tranche.</dd></div>
   </dl>
+  <p class="i-commit"><b>Total commitment:</b> €1.25m, made up of €1m for 50% in four tranches plus €250k up front for the player liquidity pool.</p>
   <p class="i-paper"><a class="btn dark" href="whitepaper.html">Read the whitepaper</a></p>
 </div></section>
 
 <section class="i-budget"><div class="wrap">
   <h2>Where the money goes.</h2>
   <div class="three-up">
-    <div><h3>Player liquidity</h3><p>Money kept for player wins, in a wallet players can see on chain.</p></div>
+    <div><h3>Player liquidity pool, €250k</h3><p>Separate from the €1m raise, and it buys no equity. It pays player wins and withdrawals and is never used for running costs. The full €250k is in the pool before launch, live on-chain from day 1. The brand pays the €250k back to investors from profit within 3 years and replaces it with its own money, growing the pool to €500k by Feb 2030.</p><p class="i-why"><b>Why on-chain:</b> it builds trust with players. Anyone can check the pool live on-chain at any time, so players can see the money to pay their wins and withdrawals is really there, from day 1. Most casinos ask players to take that on trust; we show it. That openness helps win new players, keep them longer and pay withdrawals with confidence.</p></div>
     <div><h3>Acquisition</h3><p>Social media, content, paid media, creators and affiliates.</p></div>
     <div><h3>Team</h3><p>Operations, plus our own risk, fraud and withdrawals team, on 24/7 from day one.</p></div>
     <div><h3>Licence and company</h3><p>Company set-up, licence, accounting and legal.</p></div>
@@ -558,9 +570,8 @@ footer a,main a:not(.btn),.fine a{display:inline-flex;align-items:center;min-hei
 
 <section><div class="wrap">
   <h2>Both sides hold the keys.</h2>
-  <dl class="i-facts">
+  <dl class="i-facts two">
     <div><dt>Budget</dt><dd>Both sides approve it, then review it every quarter from month three.</dd></div>
-    <div><dt>Liquidity wallet</dt><dd>Money moves only when both sides sign.</dd></div>
     <div><dt>Monthly report</dt><dd>GGR, NGR, FTDs, CPA, bonus cost, spending and liquidity.</dd></div>
   </dl>
 </div></section>
@@ -675,7 +686,7 @@ footer a,main a:not(.btn),.fine a{display:inline-flex;align-items:center;min-hei
   <div class="faq">
     <details open><summary>Can I invest more later?</summary><p>Yes, at the same 5% per €100k, while part of the €1m is still open.</p></details>
     <details><summary>What if the full €1m is not raised?</summary><p>You own the share you paid for. The rest stays with the founders. We launch once the agreed minimum total is signed.</p></details>
-    <details><summary>Does the player wallet come out of my investment?</summary><p>Yes. Player liquidity is inside the €1m, not on top of it. Its balance goes up and down with player results.</p></details>
+    <details><summary>Does the player wallet come out of my investment?</summary><p>No. The player liquidity pool is a separate €250k on top of the €1m, and it buys no equity.</p></details>
     <details><summary>Which players are you going after?</summary><p>Crypto casino players, reached through social media first.</p></details>
     <details><summary>Why not lead with affiliates?</summary><p>We know that model well, because our agency runs it for other casinos. It brings volume quickly, but the cost never goes away and the audience is not yours. We use selected affiliates for extra reach, and put the main budget into the brand.</p></details>
     <details><summary>Where is the forecast?</summary><p>We send the numbers and contracts after an NDA, and go through them with you on a call.</p></details>
