@@ -445,6 +445,36 @@ footer a,main a:not(.btn),.fine a{display:inline-flex;align-items:center;min-hei
 .i-own-sign p{max-width:16ch}
 @media(max-width:820px){.nums,.versus{grid-template-columns:minmax(0,1fr)}.plat>img{max-height:380px}.split,.three-up{grid-template-columns:minmax(0,1fr)}.v-hero .split>div{padding-bottom:0}.flow li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.v-hero h1{font-size:19vw;white-space:normal}}
+/* redesign mock-up: Where the money goes + Both sides hold the keys */
+.rd-pool{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,3.5vw,52px);align-items:stretch;margin-top:clamp(30px,4vw,52px);padding:clamp(24px,3.6vw,48px);border-radius:24px;background:var(--ink);color:var(--text)}
+.rd-pool-main{display:flex;flex-direction:column;justify-content:center}
+.rd-pool h3{font-size:clamp(28px,2.8vw,40px);color:var(--text)}
+.rd-pool .rd-amt{display:block;margin-top:6px;font-size:clamp(84px,10vw,148px);line-height:.88;color:var(--lime)}
+.rd-pool-main p{margin-top:18px;font-weight:600;font-size:clamp(16px,1.25vw,18px);line-height:1.5;color:var(--text);max-width:52ch}
+.rd-pool .i-why{margin:0;max-width:none;align-self:center;padding:clamp(20px,2.4vw,32px);border-radius:18px;font-size:clamp(16px,1.2vw,18px);line-height:1.5}
+.rd-spend{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:14px}
+.rd-card{grid-column:span 2;display:flex;flex-direction:column;padding:24px 22px 26px;border-radius:22px;background:var(--ink);color:var(--text)}
+.rd-card:nth-child(4),.rd-card:nth-child(5){grid-column:span 3}
+.rd-ico{display:block;width:48px;height:48px;padding:11px;border-radius:14px;background:var(--lime);color:var(--ink);margin-bottom:20px;flex:none}
+.rd-card h3{font-size:clamp(26px,2.1vw,32px);color:var(--lime)}
+.rd-card p{margin-top:10px;font-weight:600;line-height:1.45}
+main>section.rd-keys{padding:clamp(48px,6vw,88px) 0}
+.rd-keys-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:clamp(28px,3.5vw,48px) 0 0}
+.rd-keys-grid>div{padding:clamp(24px,2.6vw,36px);border-radius:22px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--lime)}
+.rd-keys-grid .rd-ico{margin-bottom:22px}
+.rd-keys-grid dt{font:400 clamp(28px,2.6vw,38px)/1.05 var(--head);text-transform:uppercase;color:var(--lime)}
+.rd-keys-grid dd{margin:10px 0 0;font-weight:600;font-size:clamp(17px,1.3vw,19px);max-width:40ch}
+@media(max-width:900px){
+  .rd-pool{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:820px){
+  .rd-spend{grid-template-columns:minmax(0,1fr);gap:12px}
+  .rd-card,.rd-card:nth-child(4),.rd-card:nth-child(5){grid-column:auto}
+  .rd-card{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:start;padding:20px}
+  .rd-card .rd-ico{grid-row:1/3;margin-bottom:0}
+  .rd-card p{grid-column:2}
+  .rd-keys-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+}
 </style>
 </head>
 <body>
@@ -540,21 +570,24 @@ footer a,main a:not(.btn),.fine a{display:inline-flex;align-items:center;min-hei
   <dl class="i-facts">
     <div><dt>What you own</dt><dd>Equity in inu.bet. The casino platform is a separate business.</dd></div>
     <div><dt>What it includes</dt><dd>The €1m covers running costs and growth. Player liquidity is the separate €250k pool.</dd></div>
-    <div><dt>How it is paid</dt><dd>Paid in four tranches: 25% pre-launch upfront, 25% at Q1 end, 25% at Q2 end, and 25% at Q3 end. Equity is released with each tranche.</dd></div>
+    <div><dt>How it is paid</dt><dd>Paid in five tranches of 20% (€200k each): end of Jan 2027 (pre-launch), at launch in Mar 2027, then at the end of May, Aug and Nov 2027 (the end of our first three quarters after launch). Each tranche releases 10% equity.</dd></div>
   </dl>
-  <p class="i-commit"><b>Total commitment:</b> €1.25m, made up of €1m for 50% in four tranches plus €250k up front for the player liquidity pool.</p>
+  <p class="i-commit"><b>Total commitment:</b> €1.25m, made up of €1m for 50% in five tranches of 20% plus €250k up front for the player liquidity pool.</p>
   <p class="i-paper"><a class="btn dark" href="whitepaper.html">Read the whitepaper</a></p>
 </div></section>
 
 <section class="i-budget"><div class="wrap">
   <h2>Where the money goes.</h2>
-  <div class="three-up">
-    <div><h3>Player liquidity pool, €250k</h3><p>Separate from the €1m raise, and it buys no equity. It pays player wins and withdrawals and is never used for running costs. The full €250k is in the pool before launch, live on-chain from day 1. The brand pays the €250k back to investors from profit within 3 years and replaces it with its own money, growing the pool to €500k by Feb 2030.</p><p class="i-why"><b>Why on-chain:</b> it builds trust with players. Anyone can check the pool live on-chain at any time, so players can see the money to pay their wins and withdrawals is really there, from day 1. Most casinos ask players to take that on trust; we show it. That openness helps win new players, keep them longer and pay withdrawals with confidence.</p></div>
-    <div><h3>Acquisition</h3><p>Social media, content, paid media, creators and affiliates.</p></div>
-    <div><h3>Team</h3><p>Operations, plus our own risk, fraud and withdrawals team, on 24/7 from day one.</p></div>
-    <div><h3>Licence and company</h3><p>Company set-up, licence, accounting and legal.</p></div>
-    <div><h3>Games and payments</h3><p>Game providers, sportsbook, and ID and fraud tools.</p></div>
-    <div><h3>Infrastructure</h3><p>Hosting, security and player support.</p></div>
+  <div class="rd-pool">
+    <div class="rd-pool-main"><h3>Player liquidity pool, <span class="rd-amt">€250k</span></h3><p>Separate from the €1m raise, and it buys no equity. It pays player wins and withdrawals and is never used for running costs. The full €250k is in the pool before launch, live on-chain from day 1. The brand pays the €250k back to investors from profit within 3 years and replaces it with its own money, growing the pool to €500k by Feb 2030.</p></div>
+    <p class="i-why"><b>Why on-chain:</b> it builds trust with players. Anyone can check the pool live on-chain at any time, so players can see the money to pay their wins and withdrawals is really there, from day 1. Most casinos ask players to take that on trust; we show it. That openness helps win new players, keep them longer and pay withdrawals with confidence.</p>
+  </div>
+  <div class="rd-spend">
+    <div class="rd-card"><svg class="rd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg><h3>Acquisition</h3><p>Social media, content, paid media, creators and affiliates.</p></div>
+    <div class="rd-card"><svg class="rd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.3 4.5 2.6 4.5 5.3"/></svg><h3>Team</h3><p>Operations, plus our own risk, fraud and withdrawals team, on 24/7 from day one.</p></div>
+    <div class="rd-card"><svg class="rd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h4"/></svg><h3>Licence and company</h3><p>Company set-up, licence, accounting and legal.</p></div>
+    <div class="rd-card"><svg class="rd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="16" cy="8" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="8" cy="16" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/></svg><h3>Games and payments</h3><p>Game providers, sportsbook, and ID and fraud tools.</p></div>
+    <div class="rd-card"><svg class="rd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Infrastructure</h3><p>Hosting, security and player support.</p></div>
   </div>
 </div></section>
 
@@ -568,11 +601,11 @@ footer a,main a:not(.btn),.fine a{display:inline-flex;align-items:center;min-hei
   <div class="v-ex"><h3>Example with two investors</h3><p>One puts in €300k and one €200k. Repayments are split 60/40 until both have their money back. After that they receive 15% and 10% of profit.</p></div>
 </div></section>
 
-<section><div class="wrap">
+<section class="rd-keys"><div class="wrap">
   <h2>Both sides hold the keys.</h2>
-  <dl class="i-facts two">
-    <div><dt>Budget</dt><dd>Both sides approve it, then review it every quarter from month three.</dd></div>
-    <div><dt>Monthly report</dt><dd>GGR, NGR, FTDs, CPA, bonus cost, spending and liquidity.</dd></div>
+  <dl class="rd-keys-grid">
+    <div><svg class="rd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6"/><path d="M9 14h6"/><path d="M9 18h3"/></svg><dt>Budget</dt><dd>Both sides approve it, then review it every quarter from month three.</dd></div>
+    <div><svg class="rd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg><dt>Monthly report</dt><dd>GGR, NGR, FTDs, CPA, bonus cost, spending and liquidity.</dd></div>
   </dl>
 </div></section>
 
