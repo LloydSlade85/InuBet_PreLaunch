@@ -81,14 +81,15 @@ h1{white-space:normal}
 .muted{color:var(--muted)}
 
 /* games */
-.nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,48px);color:var(--ink)}
+.nine{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(28px,4vw,48px);color:var(--ink)}
 .nine a{display:block;position:relative;height:clamp(150px,21vw,300px);padding:clamp(12px,2vw,28px);background:var(--c);overflow:clip;text-decoration:none}
 .nine h3{font-size:clamp(20px,3.8vw,56px);position:relative}
 .nine span{position:relative;font:700 clamp(12px,1.2vw,16px)/1.3 "JetBrains Mono",monospace}
 .nine img{position:absolute;right:0;bottom:0;height:72%;width:auto;transition:transform .25s cubic-bezier(.2,1.5,.4,1);transform-origin:50% 100%}
 .nine a:hover img{transform:scale(1.06) rotate(-2deg)}
 .nine a:focus-visible{outline:4px solid var(--ink);outline-offset:-8px}
-@media(max-width:600px){.nine img{height:58%}.nine span{font-size:13px}.nine a{height:158px}}
+@media(max-width:900px){.nine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.nine{grid-template-columns:minmax(0,1fr)}.nine img{height:58%}.nine span{font-size:13px}.nine a{height:158px}}
 
 /* check a round */
 .check{background:var(--wall);color:var(--ink)}

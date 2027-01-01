@@ -40,11 +40,13 @@ const GAMES = [
   {c:"#7be07b", img:"paws",   name:"Walkies", text:"Paper Paws panics across traffic.",
    how:[["Walkies","Paper Paws panics across traffic."],["The lanes","Each lane pays more, cash out any time."]]},
   {c:"#fbf6e6", img:"brenda", name:"Blackjack", text:"Brenda deals.",
-   how:[["Blackjack","Brenda deals."],["The play","Hit, stand, double, split."]]}
+   how:[["Blackjack","Brenda deals."],["The play","Hit, stand, double, split."]]},
+  {c:"#f0a04b", img:"g-heist", name:"Heist", text:"Pull them out before Brenda.",
+   how:[["The crew","Pick 1 to 4 dogs. The bet is split evenly over the dogs you send."],["You win","Tap a room to pull that dog out. His share pays the number on show."],["You lose","If Brenda opens his door first, he is caught and his share is lost."],["Same chance","Every dog has the same chance to reach any number. A faster dog only gets there sooner."]]}
 ];
 
 $("rewards").innerHTML = REWARDS.map((r,i) => `<li style="--c:${r.c}"><h3>${r.name}</h3><p>${r.text}</p><button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${r.name}: how it works">How it works</button><img src="assets/art/${r.img}.webp" alt="" loading="lazy"></li>`).join("");
-const PLAY = {Crash:"crash/", Mines:"mines/", Towers:"towers/", Dice:"dice/", Walkies:"walkies/", Blackjack:"blackjack/", Plinko:"plinko/", Limbo:"limbo/", Keno:"keno/"};
+const PLAY = {Crash:"crash/", Mines:"mines/", Towers:"towers/", Dice:"dice/", Walkies:"walkies/", Blackjack:"blackjack/", Plinko:"plinko/", Limbo:"limbo/", Keno:"keno/", Heist:"heist/"};
 $("games").innerHTML = GAMES.map((g,i) => `<li style="--c:${g.c}"><h3>${g.name}</h3><p>${g.text}</p><div class="game-go">${PLAY[g.name] ? `<a class="play" href="${PLAY[g.name]}">Play ${g.name}</a>` : `<span class="soon">Coming soon</span>`}<button class="more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${g.name}: how it works">How it works</button></div>${g.name === "Crash" ? `<b id="climb" hidden aria-hidden="true">2.47x</b>` : ""}<img src="assets/art/${g.img}.webp" alt="" loading="lazy"></li>`).join("");
 $("dogs").innerHTML = DOGS.map((d,i) => `<button class="dog" type="button" data-i="${i}" style="--c:${d.c};--h:${d.h}" aria-pressed="false"><b>${d.name}</b><img src="assets/art/${d.id}.webp" alt="" loading="lazy"></button>`).join("");
 
