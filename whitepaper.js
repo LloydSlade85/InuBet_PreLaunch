@@ -1,8 +1,8 @@
-import { lock, isSeed, drawNumbers, pick } from "./core/fair.js?v=19";
+import { lock, isSeed, drawNumbers, pick } from "./core/fair.js?v=20";
 const $ = id => document.getElementById(id);
 
-/* the nine games */
-const G = [["crash","Crash","99% RTP","#7fd4ff","4.2"],["mines","Mines","98.6 to 99.4%","#f0a04b","4.3"],["towers","Towers","99.0 to 99.3%","#ff6b8b","4.4"],["dice","Dice","98.5 to 99.5%","#d4ff3a","4.5"],["walkies","Walkies","98.6 to 99.4%","#ffc53d","4.6"],["blackjack","Blackjack","99.4%, best play","#fbf6e6","4.7"],["plinko","Plinko","98.8 to 99.0%","#b79bff","4.8"],["limbo","Limbo","99% RTP","#7be07b","4.9"],["keno","Keno","98.9 to 99.1%","#ff6b8b","4.10"]];
+/* the ten games */
+const G = [["crash","Crash","99% RTP","#7fd4ff","4.2"],["mines","Mines","98.6 to 99.4%","#f0a04b","4.3"],["towers","Towers","99.0 to 99.3%","#ff6b8b","4.4"],["dice","Dice","98.5 to 99.5%","#d4ff3a","4.5"],["walkies","Walkies","98.6 to 99.4%","#ffc53d","4.6"],["blackjack","Blackjack","99.4%, best play","#fbf6e6","4.7"],["plinko","Plinko","98.8 to 99.0%","#b79bff","4.8"],["limbo","Limbo","99% RTP","#7be07b","4.9"],["keno","Keno","98.9 to 99.1%","#ff6b8b","4.10"],["heist","Heist","99% RTP","#f0a04b","4.11"]];
 document.querySelectorAll("#originals h3").forEach(h => { const g = G.find(g => h.textContent.startsWith(g[4] + " ")); if (g) h.id = "game-" + g[0]; });
 $("nine").innerHTML = G.map(([id, n, r, c]) => `<a href="#game-${id}" style="--c:${c}"><h3>${n}</h3><span>${r}</span><img src="assets/art/${id === "walkies" ? "paws" : "g-" + id}.webp" alt="" loading="lazy"></a>`).join("");
 
@@ -47,6 +47,7 @@ function check() {
     ["Towers, Easy: trap doors", n(8).map(v => pick(v, 4) + 1).join(" ")],
     ["Walkies, Easy", car ? `First car in lane ${car}` : "No cars at all"],
     ["Plinko, 8 rows", way.map(w => w ? "R" : "L").join(" ")],
+    ["Heist", n(4).map(v => { const reach = (99n * 2n ** 52n) / (2n ** 52n - BigInt(v)); return (Number(reach < 100n ? 100n : reach) / 100).toFixed(2) + "x"; }).join(", ")],
     ["First number", String(x)]
   ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
 }
